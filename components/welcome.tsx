@@ -7,12 +7,13 @@ const Welcome = () => {
   return (
     <div className={styles.intro}>
       <h1>
-        Hi, I'm Joshua, a Principal Product Designer for security infrastructure and developer tools.
+        Hi, I'm Joshua, a Principal Product Designer for security infrastructure and developer tools
+        at HashiCorp, an IBM company.
       </h1>{' '}
       <p>
-        At HashiCorp, an IBM company, I'm the lead designer on our suite's biggest project,
-        and I set the standards that keep <Link href="/work/vault">Vault</Link>,{' '}
-        <Link href="/work/boundary-session-recording">Boundary</Link> and the rest consistent.
+        I'm the lead designer on our biggest project and set the design practices for the whole
+        suite, including <Link href="/work/vault">Vault</Link> and{' '}
+        <Link href="/work/boundary-session-recording">Boundary</Link>.
       </p>
     </div>
   )
