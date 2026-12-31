@@ -5,7 +5,7 @@ import styles from '../styles/components/_welcome.module.css'
 // only the first sentence is the page's h1.
 const Welcome = () => {
   return (
-    <div className={styles.intro}>
+    <div className={styles.intro + " centered"}>
       <h1>
         Hi, I'm Joshua, a Principal Product Designer for security infrastructure and developer tools
         at HashiCorp, an IBM company.

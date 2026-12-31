@@ -1,10 +1,6 @@
-/* As wide as the case studies below it, so their left edges line up. The heading and
-   paragraph run together as one headline, the second part quieter. */
+/* The heading and paragraph run together as one headline, the second part quieter */
 .intro {
-  width: min(100% - var(--base-spacing) * 2, 72rem);
-  margin-inline: auto;
   padding-top: var(--larger-spacing);
-  padding-right: max(0px, 100% - 54rem);
 }
 
 .intro h1,

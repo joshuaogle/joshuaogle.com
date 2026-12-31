@@ -13,7 +13,7 @@ type Props = {
 const CaseStudies = ({ all = false }: Props) => {
   const Heading = all ? 'h1' : 'h2'
   return (
-    <section className={styles.section} aria-labelledby="case-studies-title">
+    <section className="centered" aria-labelledby="case-studies-title">
       <CaseStudiesSketch>
         <Heading id="case-studies-title" className={styles.heading} data-sketch-id="heading">
           {all ? 'All case studies' : 'Case studies'}
