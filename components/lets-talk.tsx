@@ -1,9 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
+import { useEffect, useRef, useState } from 'react'
 import { CheckIcon, ChevronDownIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline'
-import { LocalTime } from './denver-clock'
+import LocalTime from './local-time'
 import IconGithub from '../public/images/icon-github.svg'
 import IconMastodon from '../public/images/icon-mastodon.svg'
 import IconDribbble from '../public/images/icon-dribbble.svg'
@@ -49,17 +48,49 @@ const CopyEmail = () => {
 }
 
 // Every way to get in touch, from the header. The panel stays in the HTML while it's
-// closed (unmount={false}), so search engines and AI tools can still read the links.
+// closed, so search engines and AI tools can still read the links.
 const LetsTalk = () => {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+
+  // While it's open, Escape or a click or focus anywhere else closes it
+  useEffect(() => {
+    if (!open) return
+    const onLeave = (event: Event) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      button.current?.focus()
+    }
+    document.addEventListener('pointerdown', onLeave)
+    document.addEventListener('focusin', onLeave)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onLeave)
+      document.removeEventListener('focusin', onLeave)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
   return (
-    <Popover className={styles.container}>
-      <PopoverButton className={styles.button} aria-label="Let's talk">
+    <div ref={root} className={styles.container}>
+      <button
+        ref={button}
+        type="button"
+        className={styles.button}
+        onClick={() => setOpen(!open)}
+        aria-label="Let's talk"
+        aria-expanded={open}
+        aria-controls="lets-talk">
         <span aria-hidden="true">👋</span>
         <span className={styles.buttonText}>Let's talk</span>
         <ChevronDownIcon className={styles.chevron} aria-hidden="true" />
-      </PopoverButton>
+      </button>
 
-      <PopoverPanel unmount={false} className={styles.panel}>
+      <div id="lets-talk" className={styles.panel} hidden={!open}>
         <div className={styles.email}>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <CopyEmail />
@@ -71,8 +102,8 @@ const LetsTalk = () => {
           </a>
         ))}
         <p className={styles.time}><LocalTime /></p>
-      </PopoverPanel>
-    </Popover>
+      </div>
+    </div>
   )
 }
 

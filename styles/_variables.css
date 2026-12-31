@@ -1,7 +1,6 @@
 :root {
   /* Colors */
   --black: #000;
-  --white: #fff;
   --neutral-900: #262322;
   --neutral-800: #3D3734;
   --neutral-700: #4D4743;
@@ -119,7 +118,6 @@
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
-  --font-weight-black: 800;
   /* The root size, set on <html>: grows from the reader's default (16px) and stops at
      1.125× it (18px) by about 800px wide, so text doesn't keep growing on big screens.
      It only means this on <html>; everywhere else, 1rem is that size. */
@@ -133,50 +131,24 @@
   --heading-unit: calc(1rem + clamp(0px, (100vw - 800px) / 400, 2.5px));
 
   /* Borders */
-  --large-border-radius: var(--large-spacing);
-  --base-border-radius: var(--base-spacing);
-  --surface-border-radius: var(--smaller-spacing);
   --small-border-radius: var(--smallest-spacing);
   --app-border-radius: calc(2/9 * 100%);
 
   /* Timing */
   --base-timing: 250ms;
   --fast-timing: 100ms;
-  --slow-timing: 750ms;
-  --slowest-timing: 1500ms;
   --base-easing: cubic-bezier(.60, 0, 0, 1);
   --fast-easing: ease-out;
-  --motion-blur: blur(3px);
 
   /* Elevations (from Material Design): */
-  --md-0: rgba(var(--theme-shadow-rgb), var(--shadow-o-0));
   --md-u: rgba(var(--theme-shadow-rgb), var(--shadow-o-u)); /* Umbra */
   --md-p: rgba(var(--theme-shadow-rgb), var(--shadow-o-p)); /* Penumbra */
   --md-a: rgba(var(--theme-shadow-rgb), var(--shadow-o-a)); /* Ambient */
-  --md-1-u: 0.05rem 0.075rem 0.1rem 0 var(--md-u);
-  --md-2-u: 0.1rem 0.15rem 0.2rem 0 var(--md-u);
   --md-3-u: 0.4rem 0.6rem 0.8rem -0.5rem var(--md-u);
-  --md-1-p: 0.1rem 0.15rem 0.2rem 0 var(--md-p);
-  --md-2-p: 0.2rem 0.3rem 0.4rem 0 var(--md-p);
   --md-3-p: 0.5rem 0.75rem 1.0rem -0.5rem var(--md-p);
-  --md-1-a: 0.25rem 0.33rem 0.5rem 0 var(--md-a);
-  --md-2-a: 0.5rem 0.75rem 1.0rem 0 var(--md-a);
   --md-3-a: 1.25rem 1.75rem 2.5rem -0.5rem var(--md-a);
-  --shadow-none: var(--md-0),  var(--md-0),  var(--md-0);
-  --shadow-lowest: var(--md-1-u);
-  --shadow-low: var(--md-1-u), var(--md-1-p), var(--md-1-a);
-  --shadow-medium: var(--md-2-u), var(--md-2-p), var(--md-2-a);
   --shadow-high: var(--md-3-u), var(--md-3-p), var(--md-3-a);
-  --shadow-inset: inset var(--md-1-u), inset var(--md-1-p), inset var(--md-1-a);
-  --shadow-outline: 0 0 0 1px rgba(var(--theme-shadow-rgb), var(--shadow-o-u));
 
-  /* Breakpoints */
-  --break-small: 600px;
-  --break-medium: 1000px;
-  --break-large: 1400px;
-  --page-min-width: 45ch;
-  --page-preferred-width: 66ch;
-  --page-max-width: 75ch;
   --dot-spacing: var(--base-spacing);
   --page-width: min(100vw, 24 * var(--dot-spacing));  /* 22 dots of text and one of padding each side */
 }
@@ -197,7 +169,6 @@
   --muted-color: rgba(255, 255, 255, 0.64);  /* passes AA on every project background */
   --pencil-graphite: var(--neutral-300);      /* light graphite reads like silver pencil on dark paper */
   --pencil-construction: var(--neutral-300);
-  --shadow-o-0: 0;
   --shadow-o-u: 0.15;
   --shadow-o-p: 0.05;
   --shadow-o-a: 0.025;
@@ -218,7 +189,6 @@ html[data-prefers-color-scheme="light"] {
   --theme-shadow-rgb: 15, 13, 11;
   --surface-opacity: 0.5;
   --surface-opacity-hover: 0.66;
-  --shadow-o-0: 0;
   --shadow-o-u: 0.1;
   --shadow-o-p: 0.075;
   --shadow-o-a: 0.05;

@@ -25,9 +25,16 @@ const AutoplayVideo = ({ src, label }: Props) => {
       return
     }
     video.muted = true
-    video.play().catch(() => {
-      // Autoplay can still be refused (e.g. data saver); the first frame stays visible
-    })
+    // Only download and play it once it's on screen
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      video.play().catch(() => {
+        // Autoplay can still be refused (e.g. data saver); the first frame stays visible
+      })
+    }, { threshold: 0.25 })
+    observer.observe(video)
+    return () => observer.disconnect()
   }, [prefersReducedMotion])
 
   return (
@@ -35,6 +42,7 @@ const AutoplayVideo = ({ src, label }: Props) => {
       ref={ref}
       src={src}
       aria-label={label}
+      preload="metadata"
       muted
       playsInline
       controls={prefersReducedMotion}

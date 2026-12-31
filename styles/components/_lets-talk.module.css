@@ -42,7 +42,7 @@
   transition: transform var(--base-timing) var(--base-easing);
 }
 
-.button[data-open] .chevron {
+.button[aria-expanded="true"] .chevron {
   transform: rotate(180deg);
 }
 

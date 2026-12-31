@@ -6,7 +6,6 @@
 }
 
 .portraitContainer {
-  position: relative;
   flex: none;
   width: 3rem;
 }
@@ -14,25 +13,6 @@
 .portrait {
   border-radius: var(--app-border-radius);
   height: auto;
-}
-
-.status {
-  --offset: 0.1rem;
-  background-color: var(--black);
-  content: "";
-  display: inline-block;
-  font-size: 0;
-  height: 0.5rem;
-  width: 0.5rem;
-  border-radius: 50%;
-  position: absolute;
-  bottom: var(--offset);
-  right: var(--offset);
-  box-shadow: 0 0 0 2px var(--neutral-900);
-}
-
-.status.online {
-  background-color: var(--green-700);
 }
 
 .name {

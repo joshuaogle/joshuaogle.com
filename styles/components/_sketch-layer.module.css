@@ -80,6 +80,19 @@
   clip-path: inset(0 0 100% 0);
 }
 
+/* Before the script takes over */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .root[data-sketch="waiting"] [data-sketch-reveal] {
+    clip-path: inset(0 0 100% 0);
+    transition: none;
+    animation: show 1ms 4s forwards;
+  }
+}
+
+@keyframes show {
+  to { clip-path: inset(var(--reveal-inset, 0px)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .guide,
   .note,

@@ -53,7 +53,7 @@ export default function VaultCaseStudy() {
 
           <Example
             images={[
-              "case-studies/vault-loader-dark.gif",
+              "case-studies/vault-loader-dark.webp",
               "case-studies/vault-keys.png"
             ]}
             caption="Vault’s first product color was slate gray"
