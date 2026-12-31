@@ -1,6 +1,7 @@
 /* The heading and paragraph run together as one headline, the second part quieter */
 .intro {
-  padding-top: var(--larger-spacing);
+  padding-top: calc(var(--larger-spacing) + var(--base-spacing));
+  padding-bottom: var(--base-spacing);
 }
 
 .intro h1,

@@ -206,10 +206,10 @@
 /* Light theme */
 html[data-prefers-color-scheme="light"] {
   --stark-rgb: 255, 255, 255;
-  --text-color: var(--neutral-700);
-  --theme-color-heading: var(--neutral-900);
+  --text-color: #503E34;          /* dark brown ink */
+  --theme-color-heading: #33221A;
   --hairline-color: rgba(0, 0, 0, 0.14);
-  --muted-color: rgba(0, 0, 0, 0.62);
+  --muted-color: rgba(51, 34, 26, 0.74);
   --pencil-graphite: var(--neutral-700);
   --pencil-construction: var(--neutral-700);
   --background-start: var(--neutral-100);

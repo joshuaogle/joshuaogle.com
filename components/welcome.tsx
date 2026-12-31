@@ -6,7 +6,7 @@ const Welcome = () => {
   return (
     <div className={styles.intro + " centered"}>
       <h1>
-        Hi, I'm Joshua, a Principal Product Designer for security infrastructure and developer tools
+        <span aria-hidden="true">👋</span> Hi, I'm Joshua, a Principal Product Designer for security infrastructure and developer tools
         at HashiCorp, an IBM company.
       </h1>{' '}
       <p>I'm making the cloud a safer place to live.</p>
