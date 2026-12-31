@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { CheckIcon, ChevronDownIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline'
+import { LocalTime } from './denver-clock'
 import IconGithub from '../public/images/icon-github.svg'
 import IconMastodon from '../public/images/icon-mastodon.svg'
 import IconDribbble from '../public/images/icon-dribbble.svg'
@@ -69,6 +70,7 @@ const LetsTalk = () => {
             {label}
           </a>
         ))}
+        <p className={styles.time}><LocalTime /></p>
       </PopoverPanel>
     </Popover>
   )

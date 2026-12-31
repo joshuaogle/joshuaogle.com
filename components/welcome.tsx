@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { LocalTime, Status } from './denver-clock'
+import { Status } from './denver-clock'
 import styles from '../styles/components/_welcome.module.css'
 
 // A short introduction, so the work starts on the first screen
@@ -20,18 +20,17 @@ const Welcome = () => {
           />
           <Status />
         </div>
-        <div>
-          <h1 className={styles.name}>Joshua Ogle</h1>
-          <LocalTime />
-        </div>
+        <h1 className={styles.name}>Joshua Ogle</h1>
       </div>
 
       <p className={styles.tagline}>
-        Principal Product Designer for security infrastructure and developer tools.{' '}
-        <span className={styles.detail}>
-          I lead design for <Link href="/work/vault">Vault</Link> and{' '}
-          <Link href="/work/boundary-session-recording">Boundary</Link> at HashiCorp, an IBM company.
-        </span>
+        Hi, I'm Joshua.<br />
+        Principal Product Designer for security infrastructure and developer tools.
+      </p>
+      <p className={styles.detail}>
+        At HashiCorp, an IBM company, I'm the lead designer on our suite's biggest project,
+        and I set the standards that keep <Link href="/work/vault">Vault</Link>,{' '}
+        <Link href="/work/boundary-session-recording">Boundary</Link> and the rest consistent.
       </p>
     </header>
   )

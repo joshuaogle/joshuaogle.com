@@ -57,8 +57,6 @@ export const LocalTime = () => {
   })
 
   return (
-    <span className={styles.time}>
-      {time ?? 'Loading...'} local time
-    </span>
+    <>{time ?? 'Loading...'} local time</>
   )
 }
