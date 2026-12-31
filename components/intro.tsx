@@ -9,6 +9,8 @@ type MetaProps = {
   role?: string;
   time?: string;
   team?: string;
+  scope?: string;
+  users?: string;
   source?: string;
   source_icon?: string;
   source_url?: string;
@@ -20,6 +22,8 @@ type IntroProps = {
   theme?: CaseStudyTheme,
   // Logos to show beside the company name
   logos?: React.ReactNode,
+  // One line under the title: what Joshua did and what changed
+  dek?: string,
 }
 
 type MetaItemProps = {
@@ -27,7 +31,7 @@ type MetaItemProps = {
   children: React.ReactNode,
 }
 
-const Intro = ({ title, meta, theme, logos }: IntroProps) => {
+const Intro = ({ title, meta, theme, logos, dek }: IntroProps) => {
   const themeColor = theme ? theme.colorPrimary : 'inherit'
   return (
     <>
@@ -43,6 +47,7 @@ const Intro = ({ title, meta, theme, logos }: IntroProps) => {
         <small>
           {<DateFormatter dateString={meta.date} />}
         </small>
+        {dek && <p className={styles.dek}>{dek}</p>}
       
         <ul className={styles.meta}>
           {meta.client && (
@@ -56,6 +61,8 @@ const Intro = ({ title, meta, theme, logos }: IntroProps) => {
           <MetaItem label="Role">{meta.role}</MetaItem>
           <MetaItem label="Team">{meta.team}</MetaItem>
           <MetaItem label="Time">{meta.time}</MetaItem>
+          <MetaItem label="Scope">{meta.scope}</MetaItem>
+          <MetaItem label="Users">{meta.users}</MetaItem>
           {meta.source && (
             <MetaItem label="Published by">
               {/* eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimize */}

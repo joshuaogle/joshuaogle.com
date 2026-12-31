@@ -23,9 +23,17 @@ export default function StructureCaseStudy() {
         meta={study.meta}
         theme={study.theme}
         logos={<LogoStack study={study} />}
+        dek={study.dek}
       />
 
-      <div className={`article-body centered`}>
+      <div className="article-body centered">
+        <Example
+          images={[
+            "case-studies/structure-summary.jpg"
+          ]}
+          caption="Tokens and components in Structure"
+        />
+
         <section>
           <div className="section-title">The challenge</div>
           <h2>Who designs the design system?</h2>
@@ -46,13 +54,6 @@ export default function StructureCaseStudy() {
             from all of our products.
           </p>
 
-          <Example
-            images={[
-              "case-studies/structure-summary.png"
-            ]}
-            caption="Tokens and components in Structure"
-          />
-
           <p>
             When most people think of design systems
             they picture colorful grids of buttons
@@ -62,6 +63,18 @@ export default function StructureCaseStudy() {
             <mark>Design systems are living things,
             and only grow and survive if they are nurtured.</mark>
           </p>
+        </section>
+
+        <section>
+          <div className="section-title">My role</div>
+          <h2>What I led</h2>
+          <h3>What I did</h3>
+          <ul>
+            <li>The Design System Working Group, with designers from every product</li>
+            <li>The collaboration model for contributing components</li>
+            <li>The migration from Sketch to Figma, all 300 components</li>
+            <li>A walkthrough and Q&amp;A to teach the new system</li>
+          </ul>
         </section>
 
         <section>
@@ -121,8 +134,8 @@ export default function StructureCaseStudy() {
 
           <Example
             images={[
-              "case-studies/structure-welcome.png",
-              "case-studies/structure-spacing.png",
+              "case-studies/structure-welcome.jpg",
+              "case-studies/structure-spacing.jpg",
               "case-studies/structure-colors.png"
             ]}
             caption="Starting in Sketch"
@@ -191,8 +204,6 @@ export default function StructureCaseStudy() {
             caption="More complex components could take a month to get right"
           />
 
-
-
         </section>
 
         <section>
@@ -246,7 +257,7 @@ export default function StructureCaseStudy() {
         </section>
 
         <section>
-          <div className="section-title">Results and reflection</div>
+          <div className="section-title">Reflection</div>
           <h2>All good things&hellip;</h2>
           <p>
             Just like users of a product,
@@ -273,6 +284,9 @@ export default function StructureCaseStudy() {
               sizes="(max-width: 800px) 100vw, 760px" />
           </p>
           <p>
+            Structure grew to cover six enterprise products,
+            with more than 30 shared components beyond those in each product
+            and over 120 hand-crafted icons.
             This grassroots approach worked well
             until we grew big enough to convince leadership
             to invest in a full-time team.

@@ -62,6 +62,10 @@ p + h3 {
   margin-top: var(--base-spacing);
 }
 
+ul + h3 {
+  margin-top: var(--base-spacing);
+}
+
 p + ul {
   margin-top: calc(var(--small-spacing) * -1);
 }

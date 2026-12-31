@@ -13,6 +13,13 @@
   text-align: center;
 }
 
+.dek {
+  max-width: 34em;
+  margin: var(--base-spacing) 0;
+  padding: 0 var(--base-spacing);
+  text-align: center;
+}
+
 .meta {
   justify-content: center;
   display: flex;
