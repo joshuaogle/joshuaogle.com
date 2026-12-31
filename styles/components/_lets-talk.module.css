@@ -1,0 +1,138 @@
+.container {
+  position: relative;
+}
+
+.button {
+  backdrop-filter: blur(0.5rem);
+  background: rgba(var(--stark-rgb), var(--surface-opacity));
+  border: 1px solid rgba(var(--theme-highlight-rgb), 0.12);
+  border-radius: 1.5rem;
+  color: var(--text-color);
+  font-weight: 500;
+  padding: 0.75rem var(--small-spacing);
+  text-decoration: none;
+  transition: all var(--base-timing) var(--base-easing);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.button:hover {
+  background: rgba(var(--stark-rgb), var(--surface-opacity-hover));
+  backdrop-filter: blur(1rem);
+  color: var(--text-color);
+}
+
+.button:focus-visible,
+.copy:focus-visible,
+.panel a:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  transition: transform var(--base-timing) var(--base-easing);
+}
+
+.button[data-open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Solid, so the page doesn't show through the links */
+.panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: max-content;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  background: var(--background-start);
+  border: 1px solid var(--hairline-color);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-high);
+}
+
+.email,
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.6rem;
+}
+
+.email {
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  padding-right: 0;
+  border-bottom: 1px solid var(--hairline-color);
+  border-radius: 0;
+}
+
+.panel a {
+  color: var(--text-color);
+}
+
+.link:hover {
+  background: var(--hairline-color);
+}
+
+.email a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0.6rem;
+  color: var(--muted-color);
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--text-color);
+}
+
+.copy svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* On a phone, the wave stands in for the words */
+@media (max-width: 540px) {
+  .button {
+    padding: 0.75rem;
+  }
+
+  .buttonText,
+  .chevron {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

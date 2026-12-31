@@ -29,7 +29,7 @@ const Welcome = () => {
       <p className={styles.tagline}>
         Principal Product Designer for security infrastructure and developer tools.{' '}
         <span className={styles.detail}>
-          I set design direction across <Link href="/work/vault">Vault</Link> and{' '}
+          I lead design for <Link href="/work/vault">Vault</Link> and{' '}
           <Link href="/work/boundary-session-recording">Boundary</Link> at HashiCorp, an IBM company.
         </span>
       </p>

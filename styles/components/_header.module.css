@@ -3,6 +3,7 @@
   align-items: center;
   gap: var(--smaller-spacing);
   position: relative;
+  z-index: 10;  /* keeps the Let's talk menu over the page */
   padding: 0 var(--base-spacing);
 }
 
@@ -62,29 +63,7 @@
   color: var(--text-color);
 }
 
-/* Let's talk */
-.headerButton {
-  backdrop-filter: blur(0.5rem);
-  background: rgba(var(--stark-rgb), var(--surface-opacity));
-  border: 1px solid rgba(var(--theme-highlight-rgb), 0.12);
-  border-radius: 1.5rem;
-  color: var(--text-color);
-  font-weight: 500;
-  padding: 0.75rem var(--small-spacing);
-  text-decoration: none;
-  transition: all var(--base-timing) var(--base-easing);
-  display: flex;
-  align-items: center;
-  gap: 0.25em;
-}
-
-.headerButton:hover {
-  background: rgba(var(--stark-rgb), var(--surface-opacity-hover));
-  backdrop-filter: blur(1rem);
-  color: var(--text-color);
-}
-
-/* On a phone, the wave stands in for the words, which leaves room for the links */
+/* On a phone, tighten up to leave room for the links */
 @media (max-width: 540px) {
   .header {
     padding: 0 var(--smaller-spacing);
@@ -93,13 +72,5 @@
 
   .navLink {
     padding: 0.75rem 0.5rem;
-  }
-
-  .headerButton {
-    padding: 0.75rem;
-  }
-
-  .headerButtonText {
-    display: none;
   }
 }
