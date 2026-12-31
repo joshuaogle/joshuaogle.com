@@ -7,7 +7,7 @@ import styles from '../styles/components/_identity.module.css'
 const Identity = () => {
   return (
     <Link href="/" className={styles.identity} aria-label="Joshua Ogle, home">
-      <span className={styles.portraitContainer}>
+      <span className={styles.portraitContainer} data-ripple-origin>
         <Image
           src="/images/portrait.png"
           height="1200"

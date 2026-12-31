@@ -15,18 +15,6 @@
   color: var(--muted-color);
 }
 
-.intro a {
-  color: inherit;
-  font-weight: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-}
-
-.intro a:hover {
-  color: var(--theme-color-heading);
-}
-
 @media (max-width: 540px) {
   .intro h1,
   .intro p {

@@ -177,7 +177,8 @@
   --page-min-width: 45ch;
   --page-preferred-width: 66ch;
   --page-max-width: 75ch;
-  --page-width: min(100vw, 75ch);
+  --dot-spacing: var(--base-spacing);
+  --page-width: min(100vw, 24 * var(--dot-spacing));  /* 22 dots of text and one of padding each side */
 }
 
 /* Default dark theme */
