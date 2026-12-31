@@ -1,0 +1,50 @@
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-color);
+}
+
+.portraitContainer {
+  position: relative;
+  flex: none;
+  width: 3rem;
+}
+
+.portrait {
+  border-radius: var(--app-border-radius);
+  height: auto;
+}
+
+.status {
+  --offset: 0.1rem;
+  background-color: var(--black);
+  content: "";
+  display: inline-block;
+  font-size: 0;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 50%;
+  position: absolute;
+  bottom: var(--offset);
+  right: var(--offset);
+  box-shadow: 0 0 0 2px var(--neutral-900);
+}
+
+.status.online {
+  background-color: var(--green-700);
+}
+
+.name {
+  color: var(--theme-color-heading);
+  font: var(--font-weight-semibold) 1.25rem/1 var(--heading-font);
+  letter-spacing: 0.025rem;
+  white-space: nowrap;
+}
+
+/* The picture stands in for the name when the links need the room */
+@media (max-width: 740px) {
+  .name {
+    display: none;
+  }
+}

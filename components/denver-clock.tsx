@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import styles from '../styles/components/_welcome.module.css'
+import styles from '../styles/components/_identity.module.css'
 
 const TIME_ZONE = 'America/Denver'
 const MINUTE = 60_000

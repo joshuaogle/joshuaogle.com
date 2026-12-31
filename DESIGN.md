@@ -53,7 +53,7 @@ Decisions Joshua has made while reviewing designs. Follow them in new work.
 
 ### Home page and headers
 
-- **The work starts on the first screen.** The hero is a small portrait and one sentence, after Rachel Chen's site; the background text comes after the case studies.
+- **The work starts on the first screen.** The picture and name sit in the header, and the hero is one flowing headline, after Rachel Chen's site; the background text comes after the case studies.
 - **Section labels are small and bold, over a bigger heading,** with a hairline between sections in case studies. Muted text stays at 4.5:1 or better in both themes.
 
 ### Case study pages
