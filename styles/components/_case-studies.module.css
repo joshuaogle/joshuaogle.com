@@ -16,6 +16,12 @@
   padding-block: 6px 30px;
 }
 
+.allLink {
+  composes: actionButton from './_timeline.module.css';
+  width: fit-content;
+  margin-top: var(--base-spacing);
+}
+
 @media (max-width: 860px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

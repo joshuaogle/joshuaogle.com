@@ -4,11 +4,14 @@ import vaultHomePreview from '@/public/images/case-studies/vault-home.png'
 import structureTreePreview from '@/public/images/case-studies/structure-tree.png'
 import sharespostHomePreview from '@/public/images/case-studies/sharespost-home.jpg'
 import armadaUserPreview from '@/public/images/case-studies/armada-user.png'
+import boundaryTsPrototypeScreenPreview from '@/public/images/case-studies/boundary-ts-prototype-screen.png'
 import boundarySrPlaybackPreview from '@/public/images/case-studies/boundary-sr-playback.jpg'
 import { openGraphDefaults } from './site'
 
 export type CaseStudyTheme = {
   colorPrimary: string
+  // For the title on light paper, when the primary doesn't read there
+  colorSecondary?: string
   colorBGLight: string
   colorBGDark: string
   colorHeading: string
@@ -48,23 +51,45 @@ export type CaseStudy = {
   product?: ProductLogo
 }
 
-// Session Recording and Transparent Sessions, told as one story in two chapters. Their old
-// pages (/work/boundary-session-recording, /work/boundary-transparent-sessions) redirect here.
-const boundary: CaseStudy = {
-  slug: 'boundary',
+const transparentSessions: CaseStudy = {
+  slug: 'boundary-transparent-sessions',
   company: { name: 'HashiCorp', src: '/images/timeline-hashicorp.svg' },
   product: { name: 'Boundary', src: '/images/case-studies/case-study-logo-boundary.svg', color: 'rgb(223, 70, 76)', glyph: '#FFFFFF' },
-  pageTitle: 'Boundary',
-  title: "The best security is invisible",
+  pageTitle: 'Boundary Transparent Sessions',
+  title: "Transparent Sessions",
   name: "Boundary",
-  dek: "How I brought design into Boundary’s leadership, guided a design team that grew from one to three, and led design for Session Recording and Transparent Sessions.",
+  dek: "How I led design for secure access so seamless that people wouldn’t even know they were using it.",
   meta: {
-    date: "2025",
+    date: "2024",
     role: "Staff Product Designer",
-    time: "4 years",
+    time: "3 years",
     team: "3 Designers, 30+ Engineers",
-    scope: "Session Recording, Transparent Sessions, desktop client",
-    users: "Security, platform & incident response teams",
+    client: "HashiCorp",
+    client_url: "http://boundaryproject.io"
+  },
+  theme: {
+    colorPrimary: "rgb(223, 70, 76)",
+    colorBGLight: "#252937",
+    colorBGDark: "#0C0C0E",
+    colorHighlight: "rgb(96, 212, 220)",
+    colorHeading: "rgba(255, 255, 255, 0.33)",
+    preview: boundaryTsPrototypeScreenPreview,
+  }
+}
+
+const sessionRecording: CaseStudy = {
+  slug: 'boundary-session-recording',
+  company: { name: 'HashiCorp', src: '/images/timeline-hashicorp.svg' },
+  product: { name: 'Boundary', src: '/images/case-studies/case-study-logo-boundary.svg', color: 'rgb(223, 70, 76)', glyph: '#FFFFFF' },
+  pageTitle: 'Boundary Session Recording',
+  title: "Session Recording",
+  name: "Boundary",
+  dek: "How I brought design into Boundary’s leadership, guided a design team that grew from one to three, and led design for Session Recording.",
+  meta: {
+    date: "2023",
+    role: "Staff Product Designer",
+    time: "3 years",
+    team: "3 Designers, 30+ Engineers",
     client: "HashiCorp",
     client_url: "http://boundaryproject.io"
   },
@@ -98,6 +123,7 @@ const vault: CaseStudy = {
   },
   theme: {
     colorPrimary: "rgb(255, 207, 37)",
+    colorSecondary: "#000000",
     colorBGLight: "#272C31",
     colorBGDark: "#000",
     colorHighlight: "rgb(96, 212, 220)",
@@ -183,24 +209,18 @@ const armada: CaseStudy = {
   }
 }
 
-// Strongest first; this is the order the home page shows them in
-export const featuredCaseStudies: CaseStudy[] = [
-  boundary,
+// Newest first; this is the order the All case studies page (/work) shows them in
+export const caseStudies: CaseStudy[] = [
+  transparentSessions,
+  sessionRecording,
   vault,
   structure,
-]
-
-// Consulting work from before HashiCorp. Unlisted: the pages still work
-// for old links, but nothing on the site links to them and search engines are asked to skip
-// them. Move one up to featuredCaseStudies to list it again.
-export const unlistedCaseStudies: CaseStudy[] = [
   sharespost,
   armada,
 ]
 
-export const caseStudies: CaseStudy[] = [...featuredCaseStudies, ...unlistedCaseStudies]
-
-export const isListed = (study: CaseStudy) => featuredCaseStudies.includes(study)
+// The home page shows the latest few and links to the rest
+export const recentCaseStudies = caseStudies.slice(0, 3)
 
 export function getCaseStudy(slug: string) {
   const study = caseStudies.find((study) => study.slug === slug)
@@ -219,7 +239,6 @@ export function caseStudyMetadata(study: CaseStudy): Metadata {
   return {
     title: study.pageTitle,
     description,
-    ...(!isListed(study) && { robots: { index: false } }),
     openGraph: {
       ...openGraphDefaults,
       type: 'article',

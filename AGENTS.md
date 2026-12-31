@@ -21,9 +21,10 @@ imported as React components through SVGR, configured in `next.config.js`.
   `sitemap.ts` and `robots.ts` are generated.
 - `app/work/<slug>/page.tsx`: one page per case study, with the copy inline in JSX.
 - `lib/case-studies.ts`: case study data (title, meta, theme colors, preview
-  image) and metadata. The home page carousel reads it in order.
-  `featuredCaseStudies` are listed, strongest first; `unlistedCaseStudies` keep working at
-  their URLs but aren't linked or indexed. `dek` is the one-line summary under the title.
+  image) and metadata. `/work` lists them all,
+  newest first; the home page shows the latest three (`recentCaseStudies`). `dek` is the
+  one-line summary under the title, and `colorSecondary` its title color on light paper
+  when the primary doesn't read there.
 - `_articles/*.md`: articles; frontmatter typed by `interfaces/article.ts`,
   loaded by `lib/api.ts`, rendered with remark.
 - `components/`: server components by default; files starting with

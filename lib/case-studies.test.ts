@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { caseStudyMetadata, featuredCaseStudies, unlistedCaseStudies } from './case-studies'
+import { caseStudies, recentCaseStudies } from './case-studies'
 
-describe('unlisted case studies', () => {
-  it('ask search engines not to index them', () => {
-    unlistedCaseStudies.forEach(study => expect(caseStudyMetadata(study).robots).toEqual({ index: false }))
-    featuredCaseStudies.forEach(study => expect(caseStudyMetadata(study).robots).toBeUndefined())
+describe('case study order', () => {
+  it('is newest first, so the home page shows the latest', () => {
+    const dates = caseStudies.map(study => Number(study.meta.date))
+    expect(dates).toEqual([...dates].sort((a, b) => b - a))
+    expect(recentCaseStudies).toEqual(caseStudies.slice(0, 3))
   })
 })

@@ -32,7 +32,7 @@ type MetaItemProps = {
 }
 
 const Intro = ({ title, meta, theme, logos, dek }: IntroProps) => {
-  const themeColor = theme ? theme.colorPrimary : 'inherit'
+  const themeColor = theme ? 'var(--theme-color-title)' : 'inherit'
   return (
     <>
       <header className={styles.container + " centered"}>

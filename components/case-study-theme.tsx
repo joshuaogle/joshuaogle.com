@@ -13,6 +13,10 @@ const CaseStudyTheme = ({ theme }: Props) => {
   --theme-color-bg-dark: ${theme.colorBGDark};
   --theme-color-heading: ${theme.colorHeading};
   --theme-color-highlight: ${theme.colorHighlight};
+  --theme-color-title: ${theme.colorPrimary};
+}
+html[data-prefers-color-scheme="light"] {
+  --theme-color-title: ${theme.colorSecondary ?? theme.colorPrimary};
 }`
 
   return <style dangerouslySetInnerHTML={{ __html: css }} />

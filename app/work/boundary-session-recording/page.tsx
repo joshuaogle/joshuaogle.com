@@ -6,11 +6,11 @@ import Example from '@/components/example'
 import SessionWaveform from '@/components/session-waveform'
 import { caseStudyMetadata, getCaseStudy } from '@/lib/case-studies'
 
-const study = getCaseStudy('boundary')
+const study = getCaseStudy('boundary-session-recording')
 
 export const metadata: Metadata = caseStudyMetadata(study)
 
-export default function BoundaryCaseStudy() {
+export default function SessionRecordingCaseStudy() {
   return (
     <>
       <CaseStudyTheme theme={study.theme} />
@@ -30,16 +30,12 @@ export default function BoundaryCaseStudy() {
         />
 
         <section>
-          <div className="section-title">Context</div>
+          <div className="section-title">Background</div>
           <h2>Access was only half the problem</h2>
           <p>
             Boundary had established itself as a powerful solution for secure access
-            to dynamic infrastructure. But two problems kept coming up.
-            Security teams still relied on separate tools to see how that access was
-            being used, which some of our biggest customers required.
-            And every time people needed a protected resource, they faced the friction
-            of launching a client, finding their target, establishing a connection,
-            and copying proxy addresses.
+            to dynamic infrastructure. But security teams still relied on separate tools
+            to see how that access was being used, which some of our biggest customers required.
           </p>
         </section>
 
@@ -66,7 +62,6 @@ export default function BoundaryCaseStudy() {
             <li>Product strategy and roadmapping, as an equal partner with Product and Engineering</li>
             <li>Mentoring new designers as the team grew from one to three</li>
             <li>The research plan for Session Recording</li>
-            <li>The Transparent Sessions prototype and user testing</li>
           </ul>
           <h3>With my partners</h3>
           <ul>
@@ -75,8 +70,8 @@ export default function BoundaryCaseStudy() {
           </ul>
         </section>
 
-        <section id="session-recording">
-          <div className="section-title">Session Recording · 2023</div>
+        <section>
+          <div className="section-title">Research and design</div>
           <h2>Understanding investigation workflows</h2>
           <p>
             We saw an opportunity to expand Boundary's role beyond basic access management
@@ -140,7 +135,11 @@ export default function BoundaryCaseStudy() {
             video="case-studies/boundary-sr-recording.mp4"
             caption="Session Recording in action"
           />
+        </section>
 
+        <section>
+          <div className="section-title">Results</div>
+          <h2>A deal leader for HashiCorp</h2>
           <p>
             Session Recording transformed Boundary's market position, helping us
             achieve recognition in Gartner's PAM category. We attracted major enterprise
@@ -157,111 +156,6 @@ export default function BoundaryCaseStudy() {
             ]}
             caption="The Session Recording announcement, and RDP support, which came next"
           />
-        </section>
-
-        <section id="transparent-sessions">
-          <div className="section-title">Transparent Sessions · 2024</div>
-          <h2>Access that just works</h2>
-          <p>
-            Our vision was ambitious: what if secure access could be so seamless
-            that users wouldn't even know they were using it? <mark>Instead of
-            building another tool that users have to think about, we could create
-            invisible infrastructure that just works</mark>.
-          </p>
-
-          <Example
-            images={[
-              "case-studies/boundary-ts-researchplan.jpg",
-              "case-studies/boundary-ts-workflows.png"
-            ]}
-            caption="Traditional access workflow vs. Transparent Sessions"
-          />
-
-          <p>
-            The key insight was simple: people didn't want to think about proxy
-            addresses or connection protocols. They just wanted to reach their
-            tools using familiar URLs. That led us to aliases, simple nicknames
-            for targets that work just like regular web addresses.
-          </p>
-
-          <Example
-            images={["case-studies/boundary-ts-admin.png"]}
-            caption="Admin creating an alias for a target"
-          />
-
-          <p>
-            Implementing this required solving complex technical challenges.
-            We needed to hijack DNS resolution to make our aliases work like
-            regular domains, which meant careful coordination with other
-            enterprise security tools, and compatibility testing with tools
-            like ZScaler and Cisco AnyConnect.
-          </p>
-          <p>
-            The networking would take time to build, but the experience needed
-            testing now. So I built a prototype that simulated switching between
-            apps, and took users through several workflows to see where they
-            got stuck.
-          </p>
-
-          <Example
-            images={["case-studies/boundary-ts-prototype.jpg"]}
-            caption="I built a prototype simulating switching between apps"
-          />
-
-          <Example
-            images={[
-              "case-studies/boundary-ts-prototype-section.jpg",
-              "case-studies/boundary-ts-prototype-screen.png"
-            ]}
-            caption="I took users through several workflows to see what they thought"
-          />
-
-          <p>
-            Early feedback validated the approach. One tester described aliases
-            as "magical," noting how it transformed their daily workflow. Admins
-            appreciated how it simplified onboarding, with one sharing that
-            "users don't even realize they're using a security tool - they just
-            know their stuff works."
-          </p>
-
-          <Example
-            images={["case-studies/boundary-ts-quotes.jpg"]}
-            caption="What people said about aliases in testing"
-          />
-
-          <ul>
-            <li><strong>100%</strong> thought that aliases were easy to configure and use</li>
-            <li><strong>50%</strong> stopped to ask about the <code>-name</code> and <code>-alias</code> flags in <code>alias create</code></li>
-            <li><strong>80%</strong> needed more help to know how and where to use aliases</li>
-            <li><strong>30%</strong> thought <code>alias.project</code> suffixes would help organize their large org</li>
-          </ul>
-
-          <Example
-            images={[
-              "case-studies/boundary-ts-menubar.jpg",
-              "case-studies/boundary-ts-spotlight.png"
-            ]}
-            caption="We reimagined new form factors that Transparent Sessions enables"
-          />
-
-          <Example
-            images={["case-studies/boundary-ts-blog.jpg"]}
-            caption="Announcement for Transparent Sessions"
-          />
-        </section>
-
-        <section>
-          <div className="section-title">Results</div>
-          <h2>A deal leader for HashiCorp</h2>
-          <p>
-            Session Recording earned Boundary recognition in Gartner’s PAM category
-            and brought in enterprise customers including several big banks,
-            Takeda Pharmaceuticals and DuckDuckGo.
-            In testing, every Transparent Sessions tester found aliases easy
-            to configure and use.
-            Boundary became a “deal leader” for HashiCorp’s product suite,
-            and design became an equal partner in its product strategy.
-          </p>
         </section>
       </div>
     </>
