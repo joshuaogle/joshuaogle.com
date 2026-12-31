@@ -16,7 +16,7 @@ h1 {
 }
 
 h2 {
-  font-size: calc(1.7 * var(--heading-unit));
+  font-size: calc(1.45 * var(--heading-unit));
 }
 
 h3 {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { CheckIcon, ChevronDownIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline'
+import { ChatBubbleOvalLeftIcon, CheckIcon, ChevronDownIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline'
 import LocalTime from './local-time'
 import IconGithub from '../public/images/icon-github.svg'
 import IconMastodon from '../public/images/icon-mastodon.svg'
@@ -85,7 +85,7 @@ const LetsTalk = () => {
         aria-label="Let's talk"
         aria-expanded={open}
         aria-controls="lets-talk">
-        <span aria-hidden="true">👋</span>
+        <ChatBubbleOvalLeftIcon className={styles.chat} aria-hidden="true" />
         <span className={styles.buttonText}>Let's talk</span>
         <ChevronDownIcon className={styles.chevron} aria-hidden="true" />
       </button>

@@ -1,14 +1,14 @@
 /* The heading and paragraph run together as one headline, the second part quieter */
 .intro {
-  padding-top: calc(var(--larger-spacing) + var(--base-spacing));
-  padding-bottom: var(--base-spacing);
+  padding-top: calc(var(--larger-spacing) + 2 * var(--base-spacing));
+  padding-bottom: calc(2 * var(--base-spacing));
 }
 
 .intro h1,
 .intro p {
   display: inline;
   margin: 0;
-  font: var(--font-weight-semibold) calc(1.5 * var(--heading-unit))/1.3 var(--heading-font);
+  font: var(--font-weight-regular) calc(1.5 * var(--heading-unit))/1.3 var(--heading-font);
   letter-spacing: normal;
 }
 

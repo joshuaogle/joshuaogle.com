@@ -154,7 +154,7 @@ export default function SketchLayer({ plan, children, className }: Props) {
     }
     const io = new IntersectionObserver((entries) => {
       if (!started && entries[0].isIntersecting) { started = true; animate() }
-    }, { threshold: .3 })
+    }, { rootMargin: '0px 0px -15% 0px' })  // once its top is properly on screen, however tall it is
     io.observe(el)
 
     // Keep the notes attached to the layout when it reflows
