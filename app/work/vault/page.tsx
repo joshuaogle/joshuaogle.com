@@ -20,6 +20,7 @@ export default function VaultCaseStudy() {
         theme={study.theme}
         logos={<LogoStack study={study} />}
         dek={study.dek}
+        result={study.result}
       />
 
       <div className="article-body centered">

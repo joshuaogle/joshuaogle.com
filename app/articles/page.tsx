@@ -3,7 +3,7 @@ import ArticleList from '@/components/article-list'
 import { getAllArticles } from '@/lib/api'
 
 export const metadata: Metadata = {
-  title: 'Articles',
+  title: 'Writing',
 }
 
 export default function Articles() {

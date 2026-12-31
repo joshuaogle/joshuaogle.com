@@ -24,6 +24,7 @@ type IntroProps = {
   logos?: React.ReactNode,
   // One line under the title: what Joshua did and what changed
   dek?: string,
+  result?: string,
 }
 
 type MetaItemProps = {
@@ -31,7 +32,7 @@ type MetaItemProps = {
   children: React.ReactNode,
 }
 
-const Intro = ({ title, meta, theme, logos, dek }: IntroProps) => {
+const Intro = ({ title, meta, theme, logos, dek, result }: IntroProps) => {
   const themeColor = theme ? 'var(--theme-color-title)' : 'inherit'
   return (
     <>
@@ -48,6 +49,7 @@ const Intro = ({ title, meta, theme, logos, dek }: IntroProps) => {
           {<DateFormatter dateString={meta.date} />}
         </small>
         {dek && <p className={styles.dek}>{dek}</p>}
+        {result && <p className={styles.result}><strong>Result:</strong> {result}</p>}
       
         <ul className={styles.meta}>
           {meta.client && (

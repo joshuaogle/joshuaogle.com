@@ -11,8 +11,8 @@ export default function Home() {
   return (
     <>
       <Welcome />
-      <Timeline />
       <CaseStudies />
+      <Timeline />
       {SHOW_ARTICLES && <ArticleList allArticles={getAllArticles()} />}
     </>
   )

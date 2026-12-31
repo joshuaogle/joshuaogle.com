@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 15vw 0 0;
+  padding: var(--larger-spacing) var(--base-spacing) 0;
   position: relative;
   transform-origin: var(--base-spacing) 100%;
   z-index: 2;
@@ -15,8 +15,14 @@
 
 .dek {
   max-width: 34em;
-  margin: var(--base-spacing) 0;
-  padding: 0 var(--base-spacing);
+  margin: var(--small-spacing) 0 0;
+  text-align: center;
+}
+
+.result {
+  max-width: 38em;
+  margin: var(--smaller-spacing) 0 0;
+  font-size: var(--small-font-size);
   text-align: center;
 }
 
@@ -26,6 +32,7 @@
   flex-direction: column;
   gap: var(--small-spacing);
   padding: var(--base-spacing) 0;
+  margin-top: 0;
 }
 
 @media (min-width: 600px) {

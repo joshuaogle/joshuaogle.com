@@ -36,6 +36,11 @@ section {
   padding: var(--larger-spacing) 0;
 }
 
+/* In a case study a hairline separates one section from the next */
+.article-body > section + section {
+  border-top: 1px solid var(--hairline-color);
+}
+
 .sketch {
   opacity: 0.66;
   transition: opacity var(--fast-timing);

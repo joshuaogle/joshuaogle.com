@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import { caseStudies, recentCaseStudies } from '../lib/case-studies'
+import { caseStudies, homeCaseStudies } from '../lib/case-studies'
 import CaseStudiesSketch from './case-studies-sketch'
 import CaseStudyGrid from './case-study-grid'
 import SketchbookCover from './sketchbook-cover'
 import styles from '../styles/components/_case-studies.module.css'
 
 type Props = {
-  // Every case study, as a page of its own (/work), instead of the home page's latest few
+  // Every case study, as a page of its own (/work), instead of the home page's three
   all?: boolean
 }
 
@@ -19,7 +19,7 @@ const CaseStudies = ({ all = false }: Props) => {
           {all ? 'All case studies' : 'Case studies'}
         </Heading>
         <CaseStudyGrid>
-          {(all ? caseStudies : recentCaseStudies).map((study) => (
+          {(all ? caseStudies : homeCaseStudies).map((study) => (
             <SketchbookCover key={study.slug} study={study} />
           ))}
         </CaseStudyGrid>

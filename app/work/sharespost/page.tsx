@@ -30,8 +30,6 @@ export default function SharespostCaseStudy() {
             More interesting than it sounds
           </h2>
           <p>
-            When I mentioned to people that I was working on a financial app,
-            I think they imagined something 
             Financial apps may not sound like the most interesting thing to work on, but the thing I love most about consulting is diving deep into a new field.
             Even among financial apps, private securities are a unique challenge.
             Private securities are shares of stock in a company that isn't publicly traded, so while
@@ -167,7 +165,6 @@ export default function SharespostCaseStudy() {
             <mark>Having someone who is able to communicate expectations to the rest of the company is a huge help.</mark>
             I'm really happy with how well the team was able to organize software with so many moving parts.
             So far the app has been a big success.
-            It launches Fall 2016, just in time for their busiest season, and I can't wait to hear how it goes.
           </p>
         </section>
       </div>

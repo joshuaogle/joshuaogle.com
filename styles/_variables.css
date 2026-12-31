@@ -184,7 +184,7 @@
 :root {
   --stark-rgb: 0, 0, 0;
   --text-color: var(--neutral-300);
-  --theme-color-heading: var(--neutral-500);
+  --theme-color-heading: var(--neutral-200);
   --background-start: var(--theme-color-bg-light, --neutral-800);
   --background-end: var(--theme-color-bg-dark, --neutral-900);
   --theme-action-color: var(--cyan-500);
@@ -192,7 +192,8 @@
   --theme-shadow-rgb: 15, 13, 11;
   --surface-opacity: 0.25;
   --surface-opacity-hover: 0.4;
-  --muted-color: rgba(255, 255, 255, 0.33);
+  --hairline-color: rgba(255, 255, 255, 0.16);
+  --muted-color: rgba(255, 255, 255, 0.64);  /* passes AA on every project background */
   --pencil-graphite: var(--neutral-300);      /* light graphite reads like silver pencil on dark paper */
   --pencil-construction: var(--neutral-300);
   --shadow-o-0: 0;
@@ -205,13 +206,14 @@
 html[data-prefers-color-scheme="light"] {
   --stark-rgb: 255, 255, 255;
   --text-color: var(--neutral-700);
-  --theme-color-heading: var(--theme-color-bg-start);
-  --muted-color: rgba(0, 0, 0, 0.33);
+  --theme-color-heading: var(--neutral-900);
+  --hairline-color: rgba(0, 0, 0, 0.14);
+  --muted-color: rgba(0, 0, 0, 0.62);
   --pencil-graphite: var(--neutral-700);
   --pencil-construction: var(--neutral-700);
   --background-start: var(--neutral-100);
   --background-end: var(--neutral-200);
-  --theme-action-color: var(--cyan-600);
+  --theme-action-color: var(--cyan-700);
   --theme-shadow-rgb: 15, 13, 11;
   --surface-opacity: 0.5;
   --surface-opacity-hover: 0.66;

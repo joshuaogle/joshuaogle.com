@@ -51,6 +51,11 @@ Decisions Joshua has made while reviewing designs. Follow them in new work.
 - **Always show light and dark.** Every mockup shows both themes.
 - **Stay in the site's own style.** New directions build on the existing look (the dot-grid paper, Tiempos headings over light sans body text, project colors, logo circles), not a new visual identity.
 
+### Home page and headers
+
+- **The work starts on the first screen.** The hero is a small portrait and one sentence, after Rachel Chen's site; the background text comes after the case studies.
+- **Section labels are small and bold, over a bigger heading,** with a hairline between sections in case studies. Muted text stays at 4.5:1 or better in both themes.
+
 ### Case study pages
 
 - **Magazine-inspired, like Vogue or GQ:** a big, confident headline and photography given room, in the site's own type and colors.

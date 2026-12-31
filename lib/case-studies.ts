@@ -34,6 +34,8 @@ export type CaseStudy = {
   description?: string
   // One line under the title: what Joshua did and what changed
   dek?: string
+  // What came of it, right under the dek
+  result?: string
   meta: {
     date: string
     role: string
@@ -72,7 +74,7 @@ const transparentSessions: CaseStudy = {
     colorBGLight: "#252937",
     colorBGDark: "#0C0C0E",
     colorHighlight: "rgb(96, 212, 220)",
-    colorHeading: "rgba(255, 255, 255, 0.33)",
+    colorHeading: "#8E93A3",
     preview: boundaryTsPrototypeScreenPreview,
   }
 }
@@ -85,6 +87,7 @@ const sessionRecording: CaseStudy = {
   title: "Session Recording",
   name: "Boundary",
   dek: "How I brought design into Boundary’s leadership, guided a design team that grew from one to three, and led design for Session Recording.",
+  result: "Boundary earned recognition in Gartner’s PAM category, attracted enterprise customers including Takeda Pharmaceuticals and DuckDuckGo, and became a “deal leader” for HashiCorp’s product suite.",
   meta: {
     date: "2023",
     role: "Staff Product Designer",
@@ -111,6 +114,7 @@ const vault: CaseStudy = {
   title: "Keeping the cloud’s secrets",
   name: "Vault",
   dek: "How I brought a web UI to Vault, an already popular CLI tool, and led its design through launch as a managed cloud service.",
+  result: "Customers created hundreds of new Vault clusters within a week of the cloud launch, from retail businesses and banks to government.",
   meta: {
     date: "2021",
     role: "Product Design Lead",
@@ -139,6 +143,8 @@ const structure: CaseStudy = {
   pageTitle: 'Structure Design System',
   title: "Structure Design System",
   name: "Structure",
+  dek: "How I led the working group that built HashiCorp’s first design system, and moved the whole team from Sketch to Figma.",
+  result: "Structure grew to cover six enterprise products, with more than 30 shared components and over 120 hand-crafted icons.",
   meta: {
     date: "2020",
     role: "Design System Lead",
@@ -174,6 +180,7 @@ const sharespost: CaseStudy = {
   },
   theme: {
     colorPrimary: "#00B7F1",
+    colorSecondary: "#262322",
     colorBGLight:"#2A254A",
     colorBGDark:"#171139",
     colorHeading: "#00B7F1",
@@ -201,6 +208,7 @@ const armada: CaseStudy = {
   },
   theme: {
     colorPrimary: "#1BA9EF",
+    colorSecondary: "#262322",
     colorBGLight: "#2D363A",
     colorBGDark: "#21262D",
     colorHighlight: "rgb(2, 169, 242)",
@@ -219,8 +227,8 @@ export const caseStudies: CaseStudy[] = [
   armada,
 ]
 
-// The home page shows the latest few and links to the rest
-export const recentCaseStudies = caseStudies.slice(0, 3)
+// The three on the home page, which links to the rest
+export const homeCaseStudies: CaseStudy[] = [transparentSessions, sessionRecording, structure]
 
 export function getCaseStudy(slug: string) {
   const study = caseStudies.find((study) => study.slug === slug)
