@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { caseStudies, homeCaseStudies } from '../lib/case-studies'
 import CaseStudiesSketch from './case-studies-sketch'
 import CaseStudyGrid from './case-study-grid'
@@ -24,7 +25,12 @@ const CaseStudies = ({ all = false }: Props) => {
           ))}
         </CaseStudyGrid>
       </CaseStudiesSketch>
-      {!all && <Link href="/work" className={styles.allLink}>All case studies</Link>}
+      {!all && (
+        <Link href="/work" className={styles.allLink}>
+          All case studies
+          <ArrowRightIcon aria-hidden="true" />
+        </Link>
+      )}
     </section>
   )
 }

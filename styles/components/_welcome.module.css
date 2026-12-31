@@ -12,6 +12,13 @@
   letter-spacing: normal;
 }
 
+/* Bigger than the words, without pushing the lines apart */
+.wave {
+  font-size: 1.3em;
+  line-height: 0;
+  vertical-align: -0.08em;
+}
+
 .intro p {
   color: var(--muted-color);
 }
