@@ -15,16 +15,28 @@
   height: auto;
 }
 
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
 .name {
   color: var(--theme-color-heading);
   font: var(--font-weight-semibold) 1.25rem/1 var(--heading-font);
   letter-spacing: 0.025rem;
-  white-space: nowrap;
 }
 
-/* The picture stands in for the name when the links need the room */
+.title {
+  color: var(--muted-color);
+  font-size: var(--small-font-size);
+  line-height: 1;
+}
+
+/* The picture stands in for the words when the links need the room */
 @media (max-width: 740px) {
-  .name {
+  .text {
     display: none;
   }
 }

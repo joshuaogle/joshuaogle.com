@@ -17,7 +17,10 @@ const Identity = () => {
           priority
         />
       </span>
-      <span className={styles.name}>Joshua Ogle</span>
+      <span className={styles.text}>
+        <span className={styles.name}>Joshua Ogle</span>
+        <span className={styles.title}>Product Designer</span>
+      </span>
     </Link>
   )
 }
