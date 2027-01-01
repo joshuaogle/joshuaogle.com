@@ -7,7 +7,6 @@ import styles from '../styles/components/_header.module.css'
 const links = [
   { href: '/work', label: 'Work' },
   { href: '/articles', label: 'Writing' },
-  { href: '/about', label: 'About' },
 ]
 
 const SiteNav = () => {

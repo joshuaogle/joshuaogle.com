@@ -7,7 +7,7 @@
   padding: 0 var(--base-spacing);
 }
 
-/* Work, Writing, About */
+/* Work, Writing */
 .nav {
   display: flex;
   gap: 0.25rem;
@@ -34,16 +34,5 @@
 
   .navLink {
     padding: 0.75rem 0.5rem;
-  }
-}
-
-/* Smaller phones */
-@media (max-width: 385px) {
-  .header {
-    gap: 0.5rem;
-  }
-
-  .navLink {
-    padding: 0.75rem 0.2rem;
   }
 }
