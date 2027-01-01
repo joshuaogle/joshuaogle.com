@@ -535,9 +535,9 @@ and luckily,
 there is a useful shorthand
 that we can use to make this easier.
 
-  .list-item {
-    flex: <flex-grow> <flex-shrink> <flex-basis>;
-  }
+    .list-item {
+      flex: <flex-grow> <flex-shrink> <flex-basis>;
+    }
 
 *   `flex-grow: <integer>` :
 This provides another way

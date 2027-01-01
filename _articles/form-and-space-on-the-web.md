@@ -87,12 +87,10 @@ between visual objects.
 We will expect objects
 to be related if:
 
-<ol>
-- <strong>Proximity</strong>: The objects are close to each other
-- <strong>Enclosure</strong>: The objects are within a visual container
-- <strong>Similarity</strong>: The objects look similar
-- <strong>Figure and ground</strong>: The objects are visually distinct from the background
-</ol>
+1. <strong>Proximity</strong>: The objects are close to each other
+1. <strong>Enclosure</strong>: The objects are within a visual container
+1. <strong>Similarity</strong>: The objects look similar
+1. <strong>Figure and ground</strong>: The objects are visually distinct from the background
 
 <img src="https://images.thoughtbot.com/cp-design-for-the-web/R9iZF6FtQbi0aAN0S7fU_elements-gestalt.png" alt="" title="Gestalt principles">
 

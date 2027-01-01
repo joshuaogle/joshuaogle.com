@@ -34,7 +34,7 @@ li {
   padding-left: 0
 }
 
-li::before {
+ul > li::before {
   color: var(--muted-color);
   content: "•";
   display: inline-block;
@@ -114,13 +114,15 @@ mark {
 /* Code blocks */
 pre {
   background-color: var(--black);
+  color: var(--neutral-200);  /* light in both themes, since the background is always black */
   font-size: var(--small-font-size);
+  overflow-x: auto;
   padding: 0 var(--small-spacing);
 }
 
 pre .nc,
 pre .s {
-  color: shade(var(--green-500), 25%);
+  color: var(--green-500);
 }
 
 pre .nb {
