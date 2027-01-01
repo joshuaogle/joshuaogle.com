@@ -1,86 +1,31 @@
-.header {
-  --portrait-size: 8rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 33vh 0;
-  position: relative;
+/* The heading and paragraph run together as one headline, the second part quieter */
+.intro {
+  padding-top: calc(var(--larger-spacing) + 2 * var(--base-spacing));
+  padding-bottom: calc(2 * var(--base-spacing));
 }
 
-.title {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: var(--background-start);
-  font-size: 18vw;
-  font-weight: var(--font-weight-black);
-  opacity: 0.75;
-  mix-blend-mode: overlay;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  text-shadow: 0 -1px 1px rgba(0,0,0,0.1),
-               0 1px 1px rgba(255,255,255,0.05);
-  pointer-events: none;
-  transition: --heading-color var(--base-timing) var(--base-easing);
+.intro h1,
+.intro p {
+  display: inline;
+  margin: 0;
+  font: var(--font-weight-regular) calc(1.5 * var(--heading-unit))/1.3 var(--heading-font);
+  letter-spacing: normal;
 }
 
-.card {
-  align-items: center;
-  display: flex;
-  gap: var(--smaller-spacing);
-  max-width: 24rem;
-  padding: 0.25rem;
+/* Bigger than the words, without pushing the lines apart */
+.wave {
+  font-size: 1.3em;
+  line-height: 0;
+  vertical-align: -0.08em;
 }
 
-.portraitContainer {
-  position: relative;
-  width: var(--portrait-size);
-}
-
-.portrait {
-  border-radius: var(--app-border-radius);
-  height: auto;
-}
-
-.status {
-  --offset: 0.5rem;
-  background-color: var(--black);
-  content: "";
-  display: inline-block;
-  font-size: 0;
-  height: 0.5rem;
-  width: 0.5rem;
-  border-radius: 50%;
-  position: absolute;
-  bottom: var(--offset);
-  right: var(--offset);
-  box-shadow: 0 0 0 2px var(--neutral-900);
-}
-
-.status.online {
-  background-color: var(--green-700);
-}
-
-.textContainer {
-  display: flex;
-  flex-direction: column;
-}
-
-.name {
-  font-weight: var(--font-weight-black);
-}
-
-/* One step under the page's body text: the name at body size, the rest at small */
-.meta {
-  font-size: 1rem;
-}
-
-.time {
-  font-size: var(--small-font-size);
+.intro p {
   color: var(--muted-color);
 }
 
-.textContainer p {
-  font-size: var(--small-font-size);
-  margin: 0.15rem 0 0.25rem;
+@media (max-width: 540px) {
+  .intro h1,
+  .intro p {
+    font-size: calc(1.3 * var(--heading-unit));
+  }
 }

@@ -1,49 +1,16 @@
-import Image from 'next/image'
-import Surface from './surface'
-import { LocalTime, Status } from './denver-clock'
 import styles from '../styles/components/_welcome.module.css'
 
+// A short introduction, so the work starts on the first screen. It reads as one headline;
+// only the first sentence is the page's h1.
 const Welcome = () => {
   return (
-    <header className={styles.header}>
-      <h1 className={styles.title}>
-        Hi, I'm<br/>
-        Joshua
-      </h1>
-      <div className={styles.cardContainer}>
-        <Surface>
-          <div className={styles.card}>
-            <div className={styles.portraitContainer}>
-              <Image
-                src="/images/portrait.png"
-                height="1200"
-                width="1200"
-                alt="Joshua Ogle"
-                className={styles.portrait}
-                sizes="120px"
-                priority
-              />
-              <Status />
-            </div>
-            <div className={styles.textContainer}>
-              <div className={styles.nameContainer}>
-                <span className={styles.name}>
-                  Joshua Ogle
-                </span>
-                &nbsp;
-                <LocalTime />
-              </div>
-
-              <p>
-                Principal Product Designer at IBM designing{' '}
-                <a href="https://www.hashicorp.com/en/products/security-lifecycle-management" target="_blank" rel="noopener noreferrer">HashiCorp Vault</a>,
-                making the cloud a better place to live
-              </p>
-            </div>
-          </div>
-        </Surface>
-      </div>
-    </header>
+    <div className={styles.intro + " centered"}>
+      <h1>
+        <span className={styles.wave} aria-hidden="true">👋</span> Hi, I'm Joshua, a Principal Product Designer for security infrastructure and developer tools
+        at IBM.
+      </h1>{' '}
+      <p>I'm making the cloud a safer place to live.</p>
+    </div>
   )
 }
 

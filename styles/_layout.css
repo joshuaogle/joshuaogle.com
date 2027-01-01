@@ -6,10 +6,11 @@
   z-index: 1;
 }
 
+/* Dotted paper. The dots are one page padding apart and the reading column is a whole number
+   of them wide (--page-width), so they land on both edges of the text. components/dot-ripple
+   draws on the same points. */
 .app::after {
-  --dot-color: rgba(128, 128, 128, 0.2);
-  --dot-spacing: var(--small-spacing);
-  --dot-position: calc(var(--dot-spacing) * -0.5);
+  --dot-color: rgba(128, 128, 128, 0.32);
   display: block;
   content: "";
   width: 100%;
@@ -18,10 +19,32 @@
   left: 0;
   position: absolute;
   z-index: -1;
-  background-image: radial-gradient(var(--dot-color), 1px, transparent 0);
+  background-image: radial-gradient(circle at 2px 2px, var(--dot-color) 0.75px, transparent 1.5px);
   background-size: var(--dot-spacing) var(--dot-spacing);
-  background-position: var(--dot-position) var(--dot-position);
-  background-origin: 50% 0;
+  /* Narrow: squeeze or stretch to a whole number of dots across, starting at the edge */
+  background-repeat: round repeat;
+  background-position: -2px -2px;
+}
+
+/* Wide: a dot column down the middle of the page. The width is --page-width (48rem) at
+   the 18px root size, since rem in a media query is always the browser's default. */
+@media (min-width: 864px) {
+  .app::after {
+    background-repeat: repeat;
+    background-position: calc(50% + var(--dot-spacing) / 2 - 2px) -2px;
+  }
+}
+
+.dot-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  column-gap: var(--dot-spacing);  /* only so the script can read it in pixels */
+  color: var(--theme-color-heading);
+  pointer-events: none;
 }
 
 .centered {
@@ -34,6 +57,11 @@
 
 section {
   padding: var(--larger-spacing) 0;
+}
+
+/* In a case study a hairline separates one section from the next */
+.article-body > section + section {
+  border-top: 1px solid var(--hairline-color);
 }
 
 .sketch {
@@ -49,4 +77,17 @@ html[data-prefers-color-scheme="light"] {
 
 .sketch:hover {
   opacity: 1;
+}
+
+/* Hidden visually but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
 }

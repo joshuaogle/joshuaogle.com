@@ -3,6 +3,7 @@ import CaseStudyTheme from '@/components/case-study-theme'
 import Intro from '@/components/intro'
 import LogoStack from '@/components/logo-stack'
 import Example from '@/components/example'
+import SessionWaveform from '@/components/session-waveform'
 import { caseStudyMetadata, getCaseStudy } from '@/lib/case-studies'
 
 const study = getCaseStudy('boundary-session-recording')
@@ -19,85 +20,91 @@ export default function SessionRecordingCaseStudy() {
         meta={study.meta}
         theme={study.theme}
         logos={<LogoStack study={study} />}
+        dek={study.dek}
+        result={study.result}
       />
 
-      <div className={`article-body centered`}>
-        <section>
-        <div className="section-title">Background</div>
-          <h2>Beyond access management</h2>
-          <p>
-            Providing access isn't enough anymore - organizations need to understand how that 
-            access is being used and identify anomalous behavior. While Boundary had 
-            established itself as a powerful solution for secure access to dynamic 
-            infrastructure, security teams were still relying on separate tools for 
-            monitoring and investigation, which are required for some of our biggest customers.
-            This created workflow friction and missed opportunities for deeper security insights.
-          </p>
+      <div className="article-body centered">
+        <Example
+          images={["case-studies/boundary-sr-playback.jpg"]}
+          caption="Session Recording: playing back a recorded SSH session, with its details"
+        />
 
+        <section>
+          <div className="section-title">Background</div>
+          <h2>Access was only half the problem</h2>
           <p>
-            We saw an opportunity to expand Boundary's role beyond basic access management 
-            through conversations with customers and market analysis. By taking a design-led 
-            approach to session recording and monitoring, we could make sophisticated security 
-            workflows more accessible while positioning Boundary as a <mark>comprehensive 
-            platform for infrastructure security</mark>. Most importantly, if this feature 
-            existed but was difficult to use, that would create a significant hurdle in 
-            getting teams to take security seriously.
+            Boundary had established itself as a powerful solution for secure access
+            to dynamic infrastructure. But security teams still relied on separate tools
+            to see how that access was being used, which some of our biggest customers required.
           </p>
         </section>
 
         <section>
-          <div className="section-title">Growing design leadership</div>
+          <div className="section-title">My role</div>
           <h2>Elevating design's impact</h2>
           <p>
-            When I joined Boundary in 2021, the product was being run primarily 
-            by Engineering and Product Management, with design notably absent from strategic planning. 
-            I worked to elevate design's role, ensuring we had an equal voice in roadmap 
-            planning and strategy discussions. As the team grew from one to three designers, 
-            I implemented a philosophy I've used successfully in early-stage design teams: 
+            When I joined Boundary in 2021, the product was being run primarily
+            by Engineering and Product Management, with design notably absent from strategic planning.
+            I worked to elevate design's role, ensuring we had an equal voice in roadmap
+            planning and strategy discussions. As the team grew from one to three designers,
+            I implemented a philosophy I've used successfully in early-stage design teams:
             developing broad product knowledge before specializing.
           </p>
-
           <p>
-            This approach proved particularly valuable for complex features like session recording. 
-            Each designer could contribute meaningful feedback across the entire user journey, 
-            having deep context about both access workflows and security requirements. 
-            We became equal partners in the Boundary Leadership Team (BLT 🥪), helping shape 
+            This approach proved particularly valuable for complex features like session recording.
+            Each designer could contribute meaningful feedback across the entire user journey,
+            having deep context about both access workflows and security requirements.
+            We became equal partners in the Boundary Leadership Team (BLT 🥪), helping shape
             not just design execution but product strategy and direction.
           </p>
+          <h3>What I did</h3>
+          <ul>
+            <li>Product strategy and roadmapping, as an equal partner with Product and Engineering</li>
+            <li>Mentoring new designers as the team grew from one to three</li>
+            <li>The research plan for Session Recording</li>
+          </ul>
+          <h3>With my partners</h3>
+          <ul>
+            <li>Backend lead: the waveform timeline concept</li>
+            <li>Engineering: a recording file format that survives dropped sessions</li>
+          </ul>
         </section>
 
         <section>
-          <div className="section-title">Strategic research</div>
+          <div className="section-title">Research and design</div>
           <h2>Understanding investigation workflows</h2>
           <p>
-            Rather than simply matching competitor features, we needed to understand the 
-            complex needs of incident response teams. I developed a comprehensive research plan 
-            combining qualitative interviews and detailed metrics. We conducted several major 
-            studies throughout the year, carefully crafting interview questions to dig deep 
+            We saw an opportunity to expand Boundary's role beyond basic access management
+            through conversations with customers and market analysis. If this feature
+            existed but was difficult to use, that would create a significant hurdle in
+            getting teams to take security seriously.
+          </p>
+          <p>
+            Rather than simply matching competitor features, we needed to understand the
+            complex needs of incident response teams. I developed a comprehensive research plan
+            combining qualitative interviews and detailed metrics. We conducted several major
+            studies throughout the year, carefully crafting interview questions to dig deep
             into specific features while gathering broader insights about security workflows.
           </p>
 
           <Example
-            images={[
-              "case-studies/boundary-sr-researchplan.png"
-            ]}
+            images={["case-studies/boundary-sr-researchplan.jpg"]}
             caption="Research synthesis and journey mapping"
           />
 
           <p>
-            Our research revealed how incident response teams work like detectives, following 
-            trails of activity across their infrastructure. They need to expand their investigation 
-            by examining other targets that share credentials, tracing user activities across 
-            systems, and analyzing patterns that might indicate a breach. Most critically, they 
-            need to correlate seemingly unrelated events that could reveal a larger security 
-            incident. These insights pushed our strategy <mark>beyond basic recording functionality 
+            Our research revealed how incident response teams work like detectives, following
+            trails of activity across their infrastructure. They need to expand their investigation
+            by examining other targets that share credentials, tracing user activities across
+            systems, and analyzing patterns that might indicate a breach. Most critically, they
+            need to correlate seemingly unrelated events that could reveal a larger security
+            incident. These insights pushed our strategy <mark>beyond basic recording functionality
             to build tools supporting sophisticated investigation workflows</mark>.
           </p>
 
           <Example
-            images={[
-              "case-studies/boundary-sr-recordingfile.png"
-            ]}
+            images={["case-studies/boundary-sr-recordingfile.png"]}
             caption="I worked with engineering team on a new recording file format"
           />
 
@@ -112,95 +119,44 @@ export default function SessionRecordingCaseStudy() {
             for partial recordings when possible. I helped with these discussions
             to think through edge cases and learn more about the SSH spec.
           </p>
-        </section>
-
-        <section>
-          <div className="section-title">System design & innovation</div>
-          <h2>From conversation to innovation</h2>
-          <p>
-            Sometimes the best design solutions come from unexpected moments. During a cab ride 
-            to the airport after an offsite meeting, our backend lead and I found ourselves 
-            brainstorming ways to help users identify patterns in session activity. As engineers 
-            and designers often do, we started nerding out about data visualization possibilities. 
-            This impromptu conversation led to our most innovative feature - a waveform timeline 
-            visualization that would transform how teams analyze session recordings, helping them 
-            gain insights our competitors haven't yet explored.
-          </p>
-
-          <Example
-            images={[
-              "case-studies/boundary-sr-waveforms.png"
-            ]}
-            caption="Timeline visualization showing session activity patterns"
-          />
 
           <p>
-            The waveform concept was more than just a visual flourish. It was a whole new way
-            to represent what happened during a session at a glance, allowing the investigators
-            to move quickly and find related patterns at a glance. This collaboration exemplified 
-            how <mark>cross-functional partnerships can lead to solutions that go beyond what 
-            competitors offer</mark>, creating unique value for our users.
+            Sometimes the best design solutions come from unexpected moments. During a cab ride
+            to the airport after an offsite meeting, our backend lead and I found ourselves
+            brainstorming ways to help users identify patterns in session activity.
+            That conversation led to our most innovative idea: a waveform timeline
+            that shows what happened during a session at a glance, so investigators
+            could move quickly and find related patterns. It didn’t make it into the
+            product, but you can try a working sketch of it here.
           </p>
-        </section>
 
-        <section>
-          <div className="section-title">Enterprise impact</div>
-          <h2>Leading market growth</h2>
-          <p>
-            The session recording feature has transformed Boundary's market position, helping us 
-            achieve recognition in Gartner's PAM category. We've attracted major enterprise 
-            customers including several big banks and organizations like Takeda Pharmaceuticals 
-            and DuckDuckGo. These customers are scaling Boundary in ways we never anticipated, 
-            pushing us to prepare for even broader market adoption.
-          </p>
+          <SessionWaveform />
 
           <Example
             video="case-studies/boundary-sr-recording.mp4"
-            caption="Transparent Sessions in action"
-          />
-
-          <p>
-            Most significantly, Boundary has become a "deal leader" for HashiCorp's product suite. 
-            Its approachable design makes it an excellent entry point for teams just starting 
-            with dynamic infrastructure who might not yet need Vault or Terraform. From a design 
-            leadership perspective, this demonstrates how our user-centered approach shapes not 
-            just product features, but company strategy.
-          </p>
-
-          <Example
-            images={[
-              "case-studies/boundary-sr-blog.png"
-            ]}
-            caption="Session Recording announcement"
+            caption="Session Recording in action"
           />
         </section>
 
         <section>
-          <div className="section-title">Future vision</div>
-          <h2>Scaling for tomorrow</h2>
+          <div className="section-title">Results</div>
+          <h2>A deal leader for HashiCorp</h2>
           <p>
-            Our research revealed numerous opportunities to enhance investigation workflows, 
-            and we continue gathering insights as customers push the boundaries of what's 
-            possible with session recording. We're seeing patterns in how organizations scale 
-            their access management, bringing on more simultaneous users connecting to an 
-            ever-expanding set of targets.
+            Session Recording transformed Boundary's market position, helping us
+            achieve recognition in Gartner's PAM category. We attracted major enterprise
+            customers including several big banks and organizations like Takeda Pharmaceuticals
+            and DuckDuckGo. Boundary became a "deal leader" for HashiCorp's product suite:
+            its approachable design made it an entry point for teams just starting
+            with dynamic infrastructure, who might not yet need Vault or Terraform.
           </p>
 
           <Example
             images={[
+              "case-studies/boundary-sr-blog.jpg",
               "case-studies/boundary-sr-rdp.png"
             ]}
-            caption="Preparing for the future and RDP support"
+            caption="The Session Recording announcement, and RDP support, which came next"
           />
-
-          <p>
-            This feature's success has influenced our broader product strategy, showing how 
-            Boundary can serve as an entry point for organizations beginning their journey 
-            into dynamic infrastructure while scaling to meet sophisticated enterprise security 
-            needs. <mark>This positions us perfectly for the next phase of growth</mark> 
-            as more organizations adopt dynamic infrastructure and need comprehensive security 
-            solutions that are both powerful and approachable.
-          </p>
         </section>
       </div>
     </>

@@ -25,14 +25,14 @@ export default function ArmadaCaseStudy() {
         <section>
           <Example
             images={[
-              "case-studies/armada-home.png"
+              "case-studies/armada-home.jpg"
             ]}
             caption="Armada helps you track your fleet in real-time"
           />
         </section>
 
         <section>
-          <div className="section-title">The Challenge</div>
+          <div className="section-title">The challenge</div>
           <h2>Find your fleet</h2>
           <p>
             <mark>Tracking assets and vehicles isn't easy.</mark>
@@ -55,7 +55,7 @@ export default function ArmadaCaseStudy() {
         </section>
 
         <section>
-          <div className="section-title">The Solution</div>
+          <div className="section-title">The solution</div>
           <h2>Getting the whole picture</h2>
           <p>
             It was important to us to get a design into the browser as soon as possible in order to feel the experience across desktop, tablet and mobile devices.
@@ -102,7 +102,7 @@ export default function ArmadaCaseStudy() {
         />
 
         <section>
-          <div className="section-title">In Summary</div>
+          <div className="section-title">Reflection</div>
           <h2>Never underestimate a small team</h2>
           <p>
             I'm really proud of the design work that we were able to accomplish and that they were on board with all of my crazy ideas.

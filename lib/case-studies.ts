@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 import type { StaticImageData } from 'next/image'
-import boundaryTsPrototypeScreenPreview from '@/public/images/case-studies/boundary-ts-prototype-screen.png'
-import boundarySrRdpPreview from '@/public/images/case-studies/boundary-sr-rdp.png'
 import vaultHomePreview from '@/public/images/case-studies/vault-home.png'
 import structureTreePreview from '@/public/images/case-studies/structure-tree.png'
-import sharespostHomePreview from '@/public/images/case-studies/sharespost-home.png'
+import sharespostHomePreview from '@/public/images/case-studies/sharespost-home.jpg'
 import armadaUserPreview from '@/public/images/case-studies/armada-user.png'
-import boundarySrWaveformsCover from '@/public/images/case-studies/boundary-sr-waveforms.png'
+import boundaryTsPrototypeScreenPreview from '@/public/images/case-studies/boundary-ts-prototype-screen.png'
+import boundarySrPlaybackPreview from '@/public/images/case-studies/boundary-sr-playback.jpg'
 import { openGraphDefaults } from './site'
 
 export type CaseStudyTheme = {
   colorPrimary: string
+  // For the title on light paper, when the primary doesn't read there
+  colorSecondary?: string
   colorBGLight: string
   colorBGDark: string
   colorHeading: string
@@ -31,11 +32,18 @@ export type CaseStudy = {
   title: string
   name: string
   description?: string
+  // One line under the title: what Joshua did and what changed
+  dek?: string
+  // What came of it, right under the dek
+  result?: string
   meta: {
     date: string
     role: string
     time: string
     team: string
+    // What the work covered, and who it was for
+    scope?: string
+    users?: string
     client: string
     client_url: string
   }
@@ -52,9 +60,10 @@ const transparentSessions: CaseStudy = {
   pageTitle: 'Boundary Transparent Sessions',
   title: "Transparent Sessions",
   name: "Boundary",
+  dek: "How I led design for secure access so seamless that people wouldn’t even know they were using it.",
   meta: {
     date: "2024",
-    role: "Product Design Lead",
+    role: "Staff Product Designer",
     time: "3 years",
     team: "3 Designers, 30+ Engineers",
     client: "HashiCorp",
@@ -65,7 +74,7 @@ const transparentSessions: CaseStudy = {
     colorBGLight: "#252937",
     colorBGDark: "#0C0C0E",
     colorHighlight: "rgb(96, 212, 220)",
-    colorHeading: "rgba(255, 255, 255, 0.33)",
+    colorHeading: "#8E93A3",
     preview: boundaryTsPrototypeScreenPreview,
   }
 }
@@ -77,9 +86,11 @@ const sessionRecording: CaseStudy = {
   pageTitle: 'Boundary Session Recording',
   title: "Session Recording",
   name: "Boundary",
+  dek: "How I brought design into Boundary’s leadership, guided a design team that grew from one to three, and led design for Session Recording.",
+  result: "Boundary earned recognition in Gartner’s PAM category, attracted enterprise customers including Takeda Pharmaceuticals and DuckDuckGo, and became a “deal leader” for HashiCorp’s product suite.",
   meta: {
     date: "2023",
-    role: "Product Design Lead",
+    role: "Staff Product Designer",
     time: "3 years",
     team: "3 Designers, 30+ Engineers",
     client: "HashiCorp",
@@ -91,8 +102,7 @@ const sessionRecording: CaseStudy = {
     colorBGDark: "#180507",
     colorHighlight: "rgb(96, 212, 220)",
     colorHeading: "rgb(239, 239, 241)",
-    preview: boundarySrRdpPreview,
-    cover: boundarySrWaveformsCover,
+    preview: boundarySrPlaybackPreview,
   }
 }
 
@@ -101,18 +111,23 @@ const vault: CaseStudy = {
   company: { name: 'HashiCorp', src: '/images/timeline-hashicorp.svg' },
   product: { name: 'Vault', src: '/images/case-studies/case-study-logo-vault.svg', color: 'rgb(255, 207, 37)', glyph: '#000000' },
   pageTitle: 'Vault',
-  title: "Keeping your secrets safe",
+  title: "Keeping the cloud’s secrets",
   name: "Vault",
+  dek: "How I brought a web UI to Vault, an already popular CLI tool, and led its design through launch as a managed cloud service.",
+  result: "Customers created hundreds of new Vault clusters within a week of the cloud launch, from retail businesses and banks to government.",
   meta: {
     date: "2021",
     role: "Product Design Lead",
     time: "4 years",
     team: "2 Designers, 30+ Engineers",
+    scope: "Vault Web UI, UI Guide, HCP Vault",
+    users: "Security, platform & compliance engineers",
     client: "HashiCorp",
     client_url: "http://vaultproject.io"
   },
   theme: {
     colorPrimary: "rgb(255, 207, 37)",
+    colorSecondary: "#000000",
     colorBGLight: "#272C31",
     colorBGDark: "#000",
     colorHighlight: "rgb(96, 212, 220)",
@@ -128,6 +143,8 @@ const structure: CaseStudy = {
   pageTitle: 'Structure Design System',
   title: "Structure Design System",
   name: "Structure",
+  dek: "How I led the working group that built HashiCorp’s first design system, and moved the whole team from Sketch to Figma.",
+  result: "Structure grew to cover six enterprise products, with more than 30 shared components and over 120 hand-crafted icons.",
   meta: {
     date: "2020",
     role: "Design System Lead",
@@ -163,6 +180,7 @@ const sharespost: CaseStudy = {
   },
   theme: {
     colorPrimary: "#00B7F1",
+    colorSecondary: "#262322",
     colorBGLight:"#2A254A",
     colorBGDark:"#171139",
     colorHeading: "#00B7F1",
@@ -190,6 +208,7 @@ const armada: CaseStudy = {
   },
   theme: {
     colorPrimary: "#1BA9EF",
+    colorSecondary: "#262322",
     colorBGLight: "#2D363A",
     colorBGDark: "#21262D",
     colorHighlight: "rgb(2, 169, 242)",
@@ -198,7 +217,7 @@ const armada: CaseStudy = {
   }
 }
 
-// Newest first; this is the order the home page carousel shows them in
+// Newest first; this is the order the All case studies page (/work) shows them in
 export const caseStudies: CaseStudy[] = [
   transparentSessions,
   sessionRecording,
@@ -207,6 +226,9 @@ export const caseStudies: CaseStudy[] = [
   sharespost,
   armada,
 ]
+
+// The three on the home page, which links to the rest
+export const homeCaseStudies: CaseStudy[] = [transparentSessions, sessionRecording, structure]
 
 export function getCaseStudy(slug: string) {
   const study = caseStudies.find((study) => study.slug === slug)

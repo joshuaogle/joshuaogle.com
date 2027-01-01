@@ -1,115 +1,76 @@
 .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   padding-top: var(--large-spacing);
   padding-bottom: var(--large-spacing);
-  gap: var(--base-spacing);
 }
 
-.leftColumn {
+.returnToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: var(--small-spacing);
+  color: var(--muted-color);
+  font-size: var(--small-font-size);
+  transition: color var(--base-timing) var(--base-easing);
+}
+
+.returnToTop:hover {
+  color: var(--text-color);
+}
+
+.returnToTop svg {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--smaller-spacing);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--base-spacing);
 }
 
 .copyright {
   margin: 0;
 }
 
-.copyright a {
-  color: var(--text-color);
-}
-
-/* Social Links */
-.socialLinks {
+/* Light and dark: the icon for the theme you're in */
+.themeButton {
   display: flex;
-  gap: var(--smaller-spacing);
   align-items: center;
-}
-
-.socialLink {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;  /* the icon, not its hit area, lines up with the text column */
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
   color: var(--muted-color);
-  transition: color var(--base-timing) var(--base-easing);
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.socialLink:hover {
-  color: var(--text-color);
-}
-
-.socialLink svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* Color Scheme Switch */
-.switchContainer {
-  display: flex;
-  align-items: center;
-  gap: var(--smaller-spacing);
-}
-
-.switchLabel {
-  color: var(--muted-color);
-  width: 0.75rem;
-  height: 0.75rem;
-}
-
-.switchLabel:last-child {
-  transform: scale(1.25);
-}
-
-.switch {
-  --switch-size: 1.25rem;
-  background: rgba(0, 0, 0, var(--shadow-o-u));
-  border: none;
-  border-radius: calc(var(--switch-size) * 2);
-  box-shadow: var(--shadow-inset), inset var(--shadow-outline);
   cursor: pointer;
-  padding: 0.25rem;
-  text-align: left;
-  width: calc(var(--switch-size) * 2.5);
+  transition: color var(--base-timing) var(--base-easing);
 }
 
-.switch:focus-visible {
+.themeButton:hover {
+  color: var(--text-color);
+}
+
+.themeButton:focus-visible {
   outline: 2px solid var(--text-color);
   outline-offset: 2px;
 }
 
-.switchIndicator {
-  display: inline-block;
-  background: var(--background-start);
-  border-radius: 100%;
+.themeButton svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Driven by the theme attribute (set before first paint), not React state */
+.sun,
+:global(html[data-prefers-color-scheme="light"]) .moon {
+  display: none;
+}
+
+:global(html[data-prefers-color-scheme="light"]) .sun {
   display: block;
-  height: var(--switch-size);
-  width: var(--switch-size);
-  left: 0;
-  position: relative;
-  transition: left var(--base-timing) var(--base-easing);
-  box-shadow: var(--shadow-low),
-              var(--shadow-outline),
-              inset 0 1px 0 0 rgba(var(--theme-highlight-rgb), 0.25);
-}
-
-/* Driven by the theme attribute (set before first paint), not React state,
-   so the switch is already in the right position when the page loads */
-:global(html[data-prefers-color-scheme="light"]) .switchIndicator {
-  left: calc(100% - var(--switch-size));
-}
-
-/* Hidden visually but still read by screen readers */
-.srOnly {
-  border: 0;
-  clip: rect(0, 0, 0, 0);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
 }

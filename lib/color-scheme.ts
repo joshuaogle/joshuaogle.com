@@ -18,7 +18,14 @@ export function getColorScheme(): ColorScheme {
 }
 
 export function setColorScheme(colorScheme: ColorScheme) {
+  // Switch at once: hold off every transition while the colors change
+  const style = document.createElement('style')
+  style.textContent = '*, *::before, *::after { transition: none !important; }'
+  document.head.appendChild(style)
   document.documentElement.setAttribute(ATTRIBUTE, colorScheme)
+  void getComputedStyle(document.body).color  // apply the new colors before transitions return
+  setTimeout(() => style.remove(), 50)
+
   try {
     localStorage.setItem(STORAGE_KEY, colorScheme)
   } catch {

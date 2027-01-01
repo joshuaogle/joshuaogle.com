@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL },
     { url: `${SITE_URL}/articles` },
+    { url: `${SITE_URL}/work` },
     ...caseStudies.map((study) => ({ url: `${SITE_URL}${caseStudyHref(study)}` })),
     ...articles.map((article) => ({
       url: `${SITE_URL}/articles/${article.slug}`,

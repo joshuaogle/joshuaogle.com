@@ -17,7 +17,7 @@ const ArticleList = ({ allArticles, headingLevel: Heading = 'h2' }: Props) => {
 
   return (
     <section className="centered">
-      <Heading>Articles</Heading>
+      <Heading>Writing</Heading>
       <p>
         I love mentoring new designers
         and helping them learn the craft,

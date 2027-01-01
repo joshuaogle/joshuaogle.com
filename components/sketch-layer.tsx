@@ -42,7 +42,8 @@ const ERASE_START = TOTAL - SPREAD - LINE
 // construction lines, shades in colored hatching where content will go, reveals
 // children marked data-sketch-reveal one by one over it, draws handwritten notes, then
 // draws the construction back out and clears the hatching. The notes stay.
-// Reduced motion, and sections already on screen at load, get the finished state.
+// Until the script runs, CSS hides the revealable content so it doesn't flash first; it
+// shows anyway after a few seconds, without JavaScript, or with reduced motion.
 export default function SketchLayer({ plan, children, className }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const guidesSvg = useRef<SVGSVGElement>(null)
@@ -50,14 +51,15 @@ export default function SketchLayer({ plan, children, className }: Props) {
   const hatchLayer = useRef<HTMLDivElement>(null)
   const idPrefix = 'sk' + useId().replace(/[^a-zA-Z0-9]/g, '')
 
-  // Hide revealable content before first paint, but only if it will animate
+  // Go straight to the finished state if it shouldn't animate, or if the page was so slow to
+  // start that the content has already shown itself
   useLayoutEffect(() => {
     const el = root.current
     if (!el) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const r = el.getBoundingClientRect()
-    const onScreen = r.top < innerHeight * .85 && r.bottom > 0
-    el.dataset.sketch = reduce || onScreen ? 'done' : 'armed'
+    const alreadyShown = [...el.querySelectorAll('[data-sketch-reveal]')]
+      .some(n => n.getAnimations().some(a => a.playState === 'finished'))
+    el.dataset.sketch = reduce || alreadyShown ? 'done' : 'armed'
   }, [])
 
   useEffect(() => {
@@ -152,7 +154,7 @@ export default function SketchLayer({ plan, children, className }: Props) {
     }
     const io = new IntersectionObserver((entries) => {
       if (!started && entries[0].isIntersecting) { started = true; animate() }
-    }, { threshold: .3 })
+    }, { rootMargin: '0px 0px -15% 0px' })  // once its top is properly on screen, however tall it is
     io.observe(el)
 
     // Keep the notes attached to the layout when it reflows
@@ -170,7 +172,7 @@ export default function SketchLayer({ plan, children, className }: Props) {
   }, [idPrefix, plan])
 
   return (
-    <div ref={root} className={[styles.root, className].filter(Boolean).join(' ')}>
+    <div ref={root} data-sketch="waiting" className={[styles.root, className].filter(Boolean).join(' ')}>
       <div ref={hatchLayer} className={styles.hatches} aria-hidden="true" />
       <svg ref={guidesSvg} className={styles.guides} aria-hidden="true" />
       <div className={styles.content}>{children}</div>

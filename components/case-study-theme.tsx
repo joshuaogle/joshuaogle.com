@@ -1,4 +1,5 @@
 import type { CaseStudyTheme as Theme } from '@/lib/case-studies'
+import { readableOn } from '@/lib/color'
 
 type Props = {
   theme: Theme
@@ -11,8 +12,12 @@ const CaseStudyTheme = ({ theme }: Props) => {
   --theme-color-primary: ${theme.colorPrimary};
   --theme-color-bg-light: ${theme.colorBGLight};
   --theme-color-bg-dark: ${theme.colorBGDark};
-  --theme-color-heading: ${theme.colorHeading};
+  --theme-color-heading: ${readableOn(theme.colorHeading, theme.colorBGLight, 6)};
   --theme-color-highlight: ${theme.colorHighlight};
+  --theme-color-title: ${theme.colorPrimary};
+}
+html[data-prefers-color-scheme="light"] {
+  --theme-color-title: ${theme.colorSecondary ?? theme.colorPrimary};
 }`
 
   return <style dangerouslySetInnerHTML={{ __html: css }} />

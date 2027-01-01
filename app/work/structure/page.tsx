@@ -23,9 +23,18 @@ export default function StructureCaseStudy() {
         meta={study.meta}
         theme={study.theme}
         logos={<LogoStack study={study} />}
+        dek={study.dek}
+        result={study.result}
       />
 
-      <div className={`article-body centered`}>
+      <div className="article-body centered">
+        <Example
+          images={[
+            "case-studies/structure-summary.jpg"
+          ]}
+          caption="Tokens and components in Structure"
+        />
+
         <section>
           <div className="section-title">The challenge</div>
           <h2>Who designs the design system?</h2>
@@ -38,20 +47,10 @@ export default function StructureCaseStudy() {
             and were growing fast.
             We knew we would soon be joined by lots of new designers
             and so keeping things documented and organized was important.
-            We also believed that time invested in a design system pays off.
-            Time spent on a design system really is saved
-            when you don't have to reinvent the button.
             I led our Design System Working Group at HashiCorp,
             a thriving collaborative that included designers
             from all of our products.
           </p>
-
-          <Example
-            images={[
-              "case-studies/structure-summary.png"
-            ]}
-            caption="Tokens and components in Structure"
-          />
 
           <p>
             When most people think of design systems
@@ -65,6 +64,17 @@ export default function StructureCaseStudy() {
         </section>
 
         <section>
+          <div className="section-title">My role</div>
+          <h2>What I led</h2>
+          <ul>
+            <li>The Design System Working Group, with designers from every product</li>
+            <li>The collaboration model for contributing components</li>
+            <li>The migration from Sketch to Figma, all 300 components</li>
+            <li>A walkthrough and Q&amp;A to teach the new system</li>
+          </ul>
+        </section>
+
+        <section>
           <div className="section-title">Background</div>
           <h2>Principles come included</h2>
           <p>
@@ -75,16 +85,6 @@ export default function StructureCaseStudy() {
             I knew I had to remove any and all obstructions
             that might prevent a designer
             from contributing whatever time they could.
-            Questions and ideas came up throughout the week
-            which were answered in Slack,
-            and would add their longer topics
-            to the agenda for the next biweekly meeting.
-            We would start with these first
-            to ensure that if we ran out of time on the housekeeping items,
-            then we would have still made the best use of the time.
-            I could chase down the status updates in Slack later
-            if it meant we were having discussions
-            and making decisions as a team.
             So collaboration was easy
             thanks to talented designers having a sense of ownership
             because they <em>really had it</em>.
@@ -121,24 +121,14 @@ export default function StructureCaseStudy() {
 
           <Example
             images={[
-              "case-studies/structure-welcome.png",
-              "case-studies/structure-spacing.png",
+              "case-studies/structure-welcome.jpg",
+              "case-studies/structure-spacing.jpg",
               "case-studies/structure-colors.png"
             ]}
             caption="Starting in Sketch"
           />
 
-          {/* Example: RFCs? */}
-          {/* TODO: Collaboration model example? */}
-
           <p>
-            Product designers are either naturally pragmatic
-            or they soon learn to be.
-            They are beholden to the realities
-            of product development roadmaps
-            that demand all of their time,
-            and don't get to do everything
-            with the craft and rigor that they would like.
             I drafted a collaboration model
             that focused on making it as easy as possible to contribute
             so that we could make progress
@@ -154,9 +144,6 @@ export default function StructureCaseStudy() {
             This helped them move quicker
             and could develop it in the context of their product
             and could move as quickly as they needed to.
-            The larger products that had two or three designers also got practice
-            building and sharing their own components together,
-            bringing some of these questions to the larger working group.
             If a designer needed something that didn't exist yet,
             they could build their own out of simpler components
             and if it seemed useful,
@@ -170,13 +157,6 @@ export default function StructureCaseStudy() {
           />
 
           <p>
-            HashiCorp creates developer tools
-            and has a culture centered around craft and documentation
-            built by developers who care a lot about their tools.
-            Our designers were no different,
-            so we paid close attention
-            to how the component felt to use
-            and how it worked with everything else in the system.
             When a component was needed by a second product,
             we invested the time to review and migrate it
             to the shared design system.
@@ -191,12 +171,11 @@ export default function StructureCaseStudy() {
             caption="More complex components could take a month to get right"
           />
 
-
-
         </section>
 
         <section>
-          <h2>Migration</h2>
+          <div className="section-title">Migration</div>
+          <h2>From Sketch to Figma</h2>
           <p>
             In 2020, after two years of using Sketch,
             we decided to migrate to Figma.
@@ -204,12 +183,6 @@ export default function StructureCaseStudy() {
             was becoming very popular and it was easy to see why.
             The focus on collaboration would make it much easier
             to work together and with our product and engineering partners.
-            I conducted a detailed comparison of our options,
-            and included other tools like Adobe XD for good measure.
-            Switching would mean losing our version control system,
-            the key to treating the design system like code,
-            but the benefits of collaboration
-            would make collaboration and review much easier.
             I led the effort to rebuild our design system in Figma
             while our team continued to use Sketch,
             taking time out of my own product work
@@ -232,40 +205,12 @@ export default function StructureCaseStudy() {
             including putting together a full screen design.
             Even designers with Figma experience found this useful
             for learning some of these new features.
-            We were now starting already oriented toward collaboration,
-            and as a bonus we got the designers using the features
-            that would save them time every day.
-            Migrating tools is an big investment both in time and energy,
-            so use it as an opportunity to teach best practices
-            that will make a meaningful difference.
-            You don't have to think of every detached component as a crime,
-            but using the design system as a highly crafted example of best practices
-            can help designers learn how to use the tool
-            and make the most of it.
           </p>
         </section>
 
         <section>
-          <div className="section-title">Results and reflection</div>
+          <div className="section-title">Reflection</div>
           <h2>All good things&hellip;</h2>
-          <p>
-            Just like users of a product,
-            the designers are the ones who should be driving every decision.
-            The processes of using, adding to, or changing the design system
-            have to be as easy as possible,
-            because once it becomes a burden
-            they will naturally do more things without it
-            and the design system will rot.
-            Don't let that happen!
-            Contributing must feel like a natural part of their design process.
-            Make sure that the team is engaged and heard,
-            making decisions democratically,
-            and getting quick answers to their requests.
-            Provide good reasoning in your documentation
-            and presentation of the design system
-            also helps designers learn from each other
-            and raises the bar for everyone.
-          </p>
           <p>
             <Image
               src={copImage}
@@ -273,6 +218,9 @@ export default function StructureCaseStudy() {
               sizes="(max-width: 800px) 100vw, 760px" />
           </p>
           <p>
+            Structure grew to cover six enterprise products,
+            with more than 30 shared components beyond those in each product
+            and over 120 hand-crafted icons.
             This grassroots approach worked well
             until we grew big enough to convince leadership
             to invest in a full-time team.
@@ -280,13 +228,6 @@ export default function StructureCaseStudy() {
             The HashiCorp Design System Team now
             includes designers and engineers,
             working full-time on <Link href="https://helios.hashicorp.design">our new design system called Helios</Link>.
-            As design systems have become a standard for product design,
-            so too have accessibility standards
-            and a shared community of people
-            who care about this side of the craft.
-            I'm proud of the work we did on Structure
-            and the team that created it,
-            and I'm just as proud of the Helios team now.
           </p>
           <p>
             So that's the story of a design system

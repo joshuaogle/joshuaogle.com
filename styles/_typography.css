@@ -16,7 +16,7 @@ h1 {
 }
 
 h2 {
-  font-size: calc(1.75 * var(--heading-unit));
+  font-size: calc(1.45 * var(--heading-unit));
 }
 
 h3 {
@@ -59,6 +59,10 @@ p + h2 {
 }
 
 p + h3 {
+  margin-top: var(--base-spacing);
+}
+
+ul + h3 {
   margin-top: var(--base-spacing);
 }
 
@@ -153,8 +157,13 @@ figcaption {
   margin: var(--smaller-spacing) 0 0;
 }
 
+/* The label over a section's heading: smaller than body text, but bold so it holds its own */
 .section-title {
-  margin: 0 0 var(--small-spacing);
+  margin: 0 0 var(--smallest-spacing);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+  line-height: 1.5;
 }
 
 blockquote {

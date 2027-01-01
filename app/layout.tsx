@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import DotRipple from '@/components/dot-ripple'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import { colorSchemeScript } from '@/lib/color-scheme'
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <div className="app">
+          <DotRipple />
           <Header />
 
           <main>
