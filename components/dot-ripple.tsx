@@ -3,9 +3,9 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 
-const DURATION = 6500   // ms for the ripples to cross the screen
+const DURATION = 7200   // ms for the ripples to cross the screen
 const DELAY = 2200      // ms before the first, so the pencil can finish the notebooks
-const REST = 14000      // ms between ripples on the home page
+const REST = 9900       // ms between ripples on the home page
 const SPLIT = 2         // the ripple also lights the points halfway between the paper's dots
 const FRONT = 70        // px: how gently the first ring arrives...
 const TAIL = 330        // ...and how far the rings behind it trail before they die away
