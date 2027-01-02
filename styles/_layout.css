@@ -64,6 +64,11 @@ section {
   border-top: 1px solid var(--hairline-color);
 }
 
+/* Articles are plain markdown, so their images and lists make their own room */
+.article-body > :is(img, ul, ol, pre) {
+  margin-bottom: var(--base-spacing);
+}
+
 .sketch {
   opacity: 0.66;
   transition: opacity var(--fast-timing);
