@@ -9,7 +9,7 @@ history. Article ideas are in [`_drafts/README.md`](_drafts/README.md).
 - [ ] Better results for the case studies. The most useful are a before and after, adoption, or a customer quote cleared to share. They go in `result` in `lib/case-studies.ts`.
 - [ ] Structure: how 30 shared components became 300 migrated.
 - [ ] New 2025–26 case study, using only public information.
-- [ ] Resume: check the education dates. The phone number was taken out of the PDF, so take it out of the original too.
+- [ ] Resume: check the education dates.
 - [ ] Sharespost: add how the launch went, if known.
 
 ## Next
